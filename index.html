@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forge</title>
+<meta name="claude:search" content="Forge は66日で習慣を作るためのトラッカー。今日の習慣にチェックを付けると経験値がたまり、レベルが上がる。週の時間割、達成率のグラフ、日記もある。黒地に金と明朝体の落ち着いた見た目。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIiIGN4PSI1MCUiIGN5PSIzOCUiIHI9Ijc1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjMxZTE0Ii8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzBkMGMwYSIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjBkOTlhIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNjZmFlNjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5Yzc5MzQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiKSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTc4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTY0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NWMiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTE4MCAxNDhIMzQ0VjIwNEgzMzhDMzM0IDE3OCAzMjIgMTYyIDI5MiAxNjJIMjQ0VjI0NkgyNzRDMjk2IDI0NiAzMDIgMjM4IDMwNSAyMThIMzExVjI5MkgzMDVDMzAyIDI3MiAyOTYgMjY0IDI3NCAyNjRIMjQ0VjM1MEMyNDQgMzU4IDI0OCAzNjIgMjcwIDM2MlYzNzBIMTgwVjM2MkMxOTggMzYyIDIwMiAzNTggMjAyIDM1MFYxNjhDMjAyIDE2MCAxOTggMTU2IDE4MCAxNTZaIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forge">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0a08">
+<style>
+/* 黒×金のテーマ。色は役割ごとの変数で持つ。いつも暗い画面。アプリのアイコンは claude.ai 側の単語で選ぶ。 */
+:root { color-scheme: dark;
+  --pri: #c9a85c; --on-pri: #17120a; --pri-c: #241f14; --on-pri-c: #ecdcb0;
+  --sec: #b8a27a; --on-sec: #17120a; --sec-c: #2b2619; --on-sec-c: #e6d3a3;
+  --ter: #9fb08a; --on-ter: #10160a; --ter-c: #1d2417; --on-ter-c: #cfdcbc;
+  --err: #e08a7a; --err-c: #3a1712; --on-err-c: #f4c4ba;
+  --sf: #0b0a08; --on-sf: #ece5d5; --on-sfv: #a39b89; --ol: #5a5346; --olv: #2a2620;
+  --sc-lowest: #0e0d0b; --sc-low: #131210; --sc: #181613; --sc-high: #1f1c18; --sc-highest: #29251f;
+  --inv-sf: #ece5d5; --inv-on-sf: #17150f; --inv-pri: #8a6d2c;
+  --easy: #8fae7a; --easy-c: #1b2416; --on-easy-c: #c9dcb8;
+  --mid: #8aa6c4; --mid-c: #161f29; --on-mid-c: #c8d7e8;
+  --hard: #c98a72; --hard-c: #2c1912; --on-hard-c: #ecc6b6;
+  --scrim: rgba(0,0,0,.7);
+  --r-xs: 2px; --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px;
+  --serif: "Bodoni Moda", "Shippori Mincho B1", serif;
+  --f: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --e1: 0 1px 2px rgba(0,0,0,.5); --e3: 0 12px 32px -8px rgba(0,0,0,.8); --r-full: 999px;
+  --accent: #c9a85c; --hair: rgba(201,168,92,.18); --card: #121110;
+  --hero-bg: linear-gradient(155deg, #1d1912 0%, #0f0e0b 70%); --hero-fg: #f1e7cc; --hero-sub: #a89a78; --hero-line: rgba(201,168,92,.22); --hero-acc: #d6b66a; --hero-sh: 0 20px 40px -24px rgba(0,0,0,.9);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--sf); color: var(--on-sf); font-family: var(--f); font-size: 16px; line-height: 24px; letter-spacing: .01em; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+#app { max-width: 560px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 104px) max(16px, env(safe-area-inset-left)); }
+.appbar { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 12px) 16px 4px; display: flex; align-items: center; gap: 10px; min-height: 64px; }
+.appbar h1 { font-size: 22px; line-height: 28px; font-weight: 500; }
+.appbar .logo { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--pri); color: var(--on-pri); display: grid; place-content: center; font-size: 18px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sec); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--on-sfv); font-size: 14px; line-height: 20px; }
+svg.ic { width: 1em; height: 1em; flex: none; }
+
+/* ステータス(primary-container のカード) */
+.hero { margin-top: 8px; background: var(--pri-c); color: var(--on-pri-c); border-radius: var(--r-xl); padding: 20px; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lvchip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: var(--r-sm); background: var(--pri); color: var(--on-pri); font-size: 14px; font-weight: 500; letter-spacing: .06em; }
+.lvchip b { font-size: 18px; font-weight: 700; letter-spacing: 0; }
+.xpbig { display: flex; align-items: baseline; gap: 4px; }
+.xpbig .num { font-size: 36px; line-height: 44px; font-weight: 400; }
+.xpbig small { font-size: 14px; font-weight: 500; }
+.hero-mid { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; align-items: center; margin-top: 12px; }
+.ring { position: relative; width: 104px; height: 104px; }
+.ring svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+.ring .trk { stroke: color-mix(in srgb, var(--pri) 22%, transparent); }
+.ring .bar { stroke: var(--pri); stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.2,0,0,1); }
+.ring .mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .mid b { font-size: 32px; line-height: 40px; font-weight: 400; }
+.ring .mid span { font-size: 11px; line-height: 16px; font-weight: 500; }
+.stats { display: grid; gap: 8px; min-width: 0; font-size: 14px; line-height: 20px; }
+.stats b { font-size: 16px; }
+.lin { height: 8px; border-radius: var(--r-full); background: color-mix(in srgb, var(--pri) 22%, transparent); overflow: hidden; }
+.lin i { display: block; height: 100%; border-radius: inherit; background: var(--pri); transition: width .4s cubic-bezier(.2,0,0,1); }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.pill { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 8px; border-radius: var(--r-lg); background: var(--sc-lowest); color: var(--on-sf); font-size: 13px; font-weight: 500; }
+.pill .num { font-size: 22px; line-height: 28px; }
+.pill .ic { font-size: 20px; color: var(--pri); }
+.pill.ok .ic { color: var(--ter); }
+.delta { color: var(--on-sf); font-weight: 700; }
+
+/* セクション見出し(title-large) */
+.sec { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; margin: 28px 4px 12px; }
+.sec > * { min-width: 0; }
+.sec h2 { font-size: 22px; line-height: 28px; font-weight: 500; }
+
+/* クエスト(カード型のリスト) */
+.q { position: relative; display: grid; grid-template-columns: 4px minmax(0,1fr) auto; gap: 8px 12px; align-items: center; background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-md); padding: 12px 12px 12px 12px; margin-bottom: 8px; transition: background-color .2s, border-color .2s; }
+.q .stripe { align-self: stretch; border-radius: var(--r-full); }
+.q:not(.sm) .stripe { grid-row: 1 / span 2; }
+.q:not(.sm) .acts { grid-column: 2 / 4; justify-content: flex-end; }
+.q > div { min-width: 0; }
+.d1 .stripe { background: var(--easy); } .d2 .stripe { background: var(--mid); } .d3 .stripe { background: var(--hard); }
+.q .t { font-weight: 500; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+.q .t .nt { display: block; font-weight: 400; font-size: 12px; line-height: 17px; color: var(--on-sfv); margin-top: 1px; }
+.q .m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; line-height: 16px; color: var(--on-sfv); margin-top: 6px; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--r-sm); font-weight: 500; font-size: 12px; }
+.d1 .tag { background: var(--easy-c); color: var(--on-easy-c); } .d2 .tag { background: var(--mid-c); color: var(--on-mid-c); } .d3 .tag { background: var(--hard-c); color: var(--on-hard-c); }
+.q .acts { display: flex; gap: 8px; align-items: center; }
+/* ボタン: 枠つき(既定)・塗り(.go)・トーン(.chk)。高さは押しやすさのため 44px 以上 */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 20px; border-radius: var(--r-full); border: 1px solid var(--ol); background: transparent; color: var(--pri); font-size: 14px; font-weight: 500; letter-spacing: .03em; overflow: hidden; transition: background-color .2s, box-shadow .2s; }
+.btn::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.btn:hover::after { opacity: .08; } .btn:active::after { opacity: .12; }
+.btn .ic { font-size: 18px; }
+.btn.go { background: var(--pri); color: var(--on-pri); border-color: transparent; }
+.btn.go:hover { box-shadow: var(--e1); }
+.q .btn.chk { background: var(--sec-c); color: var(--on-sec-c); border-color: transparent; }
+.q.full { background: var(--pri-c); border-color: transparent; }
+.q.full .t, .q.full .m { color: var(--on-pri-c); }
+.q.min { background: var(--sc-high); border-color: transparent; }
+.q.pop { animation: pop .3s cubic-bezier(.2,0,0,1); }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.015); } 100% { transform: scale(1); } }
+.xpf { position: fixed; z-index: 8; pointer-events: none; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: var(--r-full); background: var(--ter-c); color: var(--on-ter-c); box-shadow: var(--e1); animation: floatup 1s ease-out forwards; transform: translateX(-50%); }
+@keyframes floatup { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -48px; } }
+.note { margin: 16px 4px 0; overflow-wrap: anywhere; }
+
+/* 全体の進み(線の進捗) */
+.allbar { margin: 0 4px 4px; }
+.allbar .lbl { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--on-sfv); margin-bottom: 6px; }
+.allbar .lbl b { color: var(--on-sf); }
+.allbar .lin { background: var(--sc-highest); }
+.gh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 20px 4px 8px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--on-sfv); }
+.gh .num { font-size: 12px; }
+.gh.done { color: var(--pri); }
+.gh.done .num { background: var(--pri-c); color: var(--on-pri-c); padding: 2px 10px; border-radius: var(--r-sm); }
+.q.sm { padding: 6px 6px 6px 12px; gap: 12px; }
+.q.sm .t { font-size: 14px; line-height: 20px; font-weight: 400; }
+.q .btn.tick { width: 44px; padding: 0; font-size: 20px; color: var(--on-sfv); }
+.q .btn.tick.go { color: var(--on-pri); }
+.delta.xs { font-size: 12px; font-weight: 500; color: var(--on-sfv); }
+
+/* 66日グリッド */
+.gridbox { background: var(--sc-low); border-radius: var(--r-lg); padding: 12px; }
+.grid { display: grid; grid-template-columns: repeat(11, minmax(0,1fr)); gap: 4px; }
+.cell { aspect-ratio: 1; border-radius: var(--r-sm); display: grid; place-content: center; font-size: 11px; font-weight: 500; background: var(--sc-highest); color: var(--on-sfv); }
+.cell.ok { background: var(--pri); color: var(--on-pri); font-weight: 700; }
+.cell.miss { background: transparent; border: 1px dashed var(--ol); }
+.cell.now { outline: 2px solid var(--on-sf); outline-offset: 1px; }
+
+/* モチベーションカード */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.mcard { border-radius: var(--r-md); padding: 16px; min-height: 128px; background: var(--sc-high); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.mcard.on { background: var(--ter-c); color: var(--on-ter-c); }
+.mcard .k { display: inline-flex; align-items: center; height: 28px; font-size: 14px; font-weight: 500; color: var(--on-ter); background: var(--ter); border-radius: var(--r-sm); padding: 0 12px; }
+.mcard.off .k { background: transparent; border: 1px solid var(--ol); color: var(--on-sfv); }
+.mcard p { margin: 8px 0 0; font-size: 14px; line-height: 20px; }
+.mcard.off p { color: var(--on-sfv); }
+.mcard .num { font-size: 22px; line-height: 28px; color: inherit; }
+.mcard.off .num { color: var(--on-sfv); }
+
+/* 入力(枠つきのテキスト欄) */
+textarea, input[type=text], input[type=date], select { width: 100%; min-height: 48px; background: transparent; color: var(--on-sf); border: 1px solid var(--ol); border-radius: var(--r-xs); padding: 11px 14px; font: inherit; font-size: 16px; line-height: 24px; }
+textarea:focus, input:focus, select:focus { outline: none; border-color: var(--pri); box-shadow: inset 0 0 0 1px var(--pri); }
+select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23887a70' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 8px center / 22px; min-width: 0; text-overflow: ellipsis; }
+select option { background: var(--sc-high); color: var(--on-sf); }
+textarea { min-height: 136px; resize: vertical; }
+label.muted { display: block; margin: 8px 4px 6px; font-weight: 500; }
+/* 気分(つながったボタン列) */
+.moods { display: flex; margin: 16px 0; border: 1px solid var(--ol); border-radius: var(--r-full); overflow: hidden; }
+.moods button { flex: 1; min-width: 0; min-height: 48px; padding: 0 2px; border: 0; border-left: 1px solid var(--ol); background: transparent; font-weight: 500; font-size: 13px; color: var(--on-sf); }
+.moods button:first-child { border-left: 0; }
+.moods button.on { background: var(--sec-c); color: var(--on-sec-c); }
+.row { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 8px; margin-bottom: 8px; align-items: center; background: var(--sc-low); border-radius: var(--r-md); padding: 12px; }
+.row .btn { border-color: transparent; color: var(--on-sfv); font-size: 20px; padding: 0; }
+.row2 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+[data-a="reset"] { color: var(--err); border-color: var(--err); }
+[data-a="hadd"] { margin-top: 4px; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; align-items: end; height: 148px; background: var(--sc-low); border-radius: var(--r-lg); padding: 12px 12px 8px; }
+.bars div { display: grid; gap: 4px; justify-items: center; align-content: end; height: 100%; font-size: 12px; color: var(--on-sfv); }
+.bars i { display: block; width: 100%; max-width: 32px; background: var(--sec-c); border-radius: var(--r-sm) var(--r-sm) var(--r-xs) var(--r-xs); min-height: 4px; }
+.bars .today i { background: var(--pri); }
+.bars .today { color: var(--on-sf); font-weight: 700; }
+.bars .num { font-size: 12px; color: var(--on-sf); }
+
+/* 下のナビゲーションバー(高さ80・アクティブは 64×32 のピル) */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; background: var(--sc); padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left)); }
+.tabs nav { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2px; width: 100%; max-width: 640px; }
+.tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; border: 0; background: transparent; color: var(--on-sfv); font-weight: 500; font-size: 12px; line-height: 16px; }
+.tabs .ind { display: grid; place-content: center; width: 64px; height: 32px; border-radius: var(--r-full); font-size: 22px; transition: background-color .2s; }
+.tabs button:hover .ind { background: color-mix(in srgb, var(--on-sf) 8%, transparent); }
+.tabs button.on { color: var(--on-sf); font-weight: 700; }
+.tabs button.on .ind { background: var(--sec-c); color: var(--on-sec-c); }
+
+/* お知らせ(スナックバー) */
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translate(-50%, 16px); opacity: 0; visibility: hidden; background: var(--inv-sf); color: var(--inv-on-sf); padding: 14px 16px; border-radius: var(--r-xs); font-size: 14px; line-height: 20px; box-shadow: var(--e3); transition: transform .25s cubic-bezier(.2,0,0,1), opacity .2s, visibility .2s; z-index: 9; width: max-content; max-width: min(90vw, 528px); }
+#toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+/* 今日クリア(ダイアログ) */
+#clear { position: fixed; inset: 0; display: none; place-content: center; background: var(--scrim); z-index: 6; padding: 24px; }
+#clear.show { display: grid; }
+#clear > div { width: min(312px, 86vw); background: var(--sc-high); color: var(--on-sf); border-radius: var(--r-xl); padding: 24px; text-align: center; box-shadow: var(--e3); animation: pop .3s cubic-bezier(.2,0,0,1); }
+#clear .flame { font-size: 32px; color: var(--pri); display: grid; place-content: center; }
+#clear .big { font-size: 24px; line-height: 32px; margin-top: 16px; }
+#clear p { font-size: 14px; line-height: 20px; color: var(--on-sfv); margin: 16px 0 0; }
+#clear .acts { display: flex; justify-content: flex-end; margin-top: 24px; }
+.spark { position: fixed; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; z-index: 7; animation: fall 1.4s ease-in forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(540deg); opacity: 0; } }
+@media (max-width: 380px) { .hero { padding: 16px; } .ring, .ring svg { width: 88px; height: 88px; } .ring .mid b { font-size: 26px; line-height: 32px; } .hero-mid { gap: 12px; } .xpbig .num { font-size: 30px; line-height: 36px; } .pill { font-size: 12px; } .btn { padding: 0 16px; } .tabs .ind { width: 56px; } .grid { gap: 3px; } .cell { font-size: 10px; border-radius: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .spark, .xpf { display: none !important; } }
+
+/* ダッシュボード(参考:表計算の習慣トラッカー。ドーナツ+数字のタイル+棒グラフ+習慣ごとの達成率) */
+.dash { margin-top: 8px; background: var(--pri-c); color: var(--on-pri-c); border-radius: var(--r-xl); padding: 16px; }
+.dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.over { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .04em; }
+.dtitle { font-size: 14px; line-height: 20px; }
+.dtitle b { font-size: 28px; line-height: 36px; font-weight: 500; margin-right: 2px; }
+.dtop { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; align-items: center; margin-top: 8px; }
+.ring .mid b small { font-size: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.kpi { min-width: 0; background: var(--sc-lowest); color: var(--on-sf); border-radius: var(--r-md); padding: 6px 10px; }
+.kpi b { display: block; font-size: 22px; line-height: 28px; font-weight: 500; }
+.kpi span { display: block; font-size: 11px; line-height: 16px; color: var(--on-sfv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi.hi b { color: var(--pri); }
+.kpi.ok { background: var(--ter-c); color: var(--on-ter-c); } .kpi.ok span { color: var(--on-ter-c); }
+.lvrow { margin-top: 14px; }
+.lvrow .lbl { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 20px; margin-bottom: 6px; }
+.lvrow .lbl b { font-size: 16px; }
+.charts { display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px -16px 0; padding: 0 16px 4px; scroll-padding: 0 16px; scrollbar-width: none; }
+.charts::-webkit-scrollbar { display: none; }
+.chart { scroll-snap-align: start; min-width: 0; background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-lg); padding: 12px 12px 8px; }
+.chart h3 { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; font-weight: 500; margin-bottom: 8px; }
+.chart h3 span { font-weight: 400; color: var(--on-sfv); font-size: 12px; }
+.mbars { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; align-items: end; height: 108px; }
+.mbars.w10 { grid-template-columns: repeat(10, minmax(0,1fr)); gap: 4px; }
+.mbars div { display: grid; gap: 2px; justify-items: center; align-content: end; height: 100%; min-width: 0; font-size: 11px; line-height: 14px; color: var(--on-sfv); }
+.mbars i { display: block; width: 100%; max-width: 28px; border-radius: 6px 6px 2px 2px; background: var(--sec-c); transition: height .4s cubic-bezier(.2,0,0,1); }
+.mbars .on i { background: var(--pri); }
+.mbars .on { color: var(--on-sf); font-weight: 700; }
+.mbars .num { color: var(--on-sf); }
+/* 習慣ごとの直近7日(● 達成 / ◐ 守り / ○ 未 / 点線 その曜日は無し) */
+.dots { display: inline-flex; gap: 3px; align-items: center; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ol); }
+.dots i.f { background: var(--pri); border-color: var(--pri); }
+.dots i.h { background: linear-gradient(90deg, var(--pri) 50%, transparent 50%); border-color: var(--pri); }
+.dots i.x { border-style: dashed; border-color: var(--olv); }
+.dots i.t { outline: 1.5px solid var(--on-sf); outline-offset: 1px; }
+.q.sm .m { margin-top: 4px; }
+/* 習慣ごとの達成率ランキング */
+.rank { background: var(--sc-low); border-radius: var(--r-lg); padding: 2px 12px; }
+.rk { display: grid; grid-template-columns: 24px minmax(0,1fr) 44px; gap: 4px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--olv); }
+.rk:last-child { border-bottom: 0; }
+.rk .n { font-weight: 700; color: var(--on-sfv); font-size: 14px; text-align: center; }
+.rk:nth-child(-n+3) .n { color: var(--pri); }
+.rk .nm { font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk .p { text-align: right; font-weight: 500; font-size: 14px; }
+.rk .lin { grid-column: 2 / 4; height: 6px; background: var(--sc-highest); }
+/* スイッチ */
+.swrow { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border: 0; border-radius: var(--r-md); background: var(--sc-low); text-align: left; font-size: 16px; color: var(--on-sf); margin-bottom: 8px; }
+.sw { flex: none; position: relative; width: 52px; height: 32px; border-radius: var(--r-full); border: 2px solid var(--ol); background: var(--sc-highest); transition: background-color .2s; }
+.sw::after { content: ""; position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ol); transform: translateY(-50%); transition: all .2s cubic-bezier(.2,0,0,1); }
+[aria-pressed="true"] > .sw { background: var(--pri); border-color: var(--pri); }
+[aria-pressed="true"] > .sw::after { left: 22px; width: 24px; height: 24px; background: var(--on-pri); }
+.lvchip.glow { animation: glow 1.1s ease-out 3; }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pri) 70%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+
+/* レベルアップ演出:暗転 → 白い光 → 回る光の筋 → 文字が弾んで出る → 古いLvが縮んで新しいLvが大きく出る → 粒が飛び散る → 紙ふぶき */
+#lvup { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 45%, #7a3a00 0%, #2a1406 45%, #120904 75%); color: #fff; padding: 24px; }
+#lvup.show { display: grid; animation: fadein .25s ease-out; }
+#lvup .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: flash .55s ease-out .3s; }
+#lvup .rays { position: absolute; left: 50%; top: 45%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(rgba(255,205,140,.30) 0deg 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 0 12%, transparent 50%); mask: radial-gradient(circle, #000 0 12%, transparent 50%); animation: rays 12s linear infinite, raysin .9s cubic-bezier(.2,0,0,1) .2s both; pointer-events: none; }
+#lvup .lvbox { position: relative; text-align: center; animation: lvpop .7s cubic-bezier(.34,1.56,.64,1) .15s both; }
+.lvlabel { font-size: 44px; line-height: 52px; font-weight: 900; letter-spacing: .1em; color: #fff; text-shadow: 0 0 18px rgba(255,160,60,.95), 0 3px 0 #8f4c00; animation: shine 1.4s ease-in-out .9s infinite alternate; }
+.lvsub { font-size: 14px; font-weight: 500; letter-spacing: .2em; color: #ffdcc2; margin-top: 2px; }
+.lvnums { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; font-weight: 700; }
+.lvnums .old { font-size: 36px; color: #ffdcc2; animation: oldout .45s ease-in .55s both; }
+.lvnums .arr { font-size: 28px; color: #ffb77c; animation: fadein .3s .7s both; }
+.lvnums .new { font-size: 96px; line-height: 1.05; color: #fff; text-shadow: 0 0 28px rgba(255,170,80,.95), 0 5px 0 #8f4c00; animation: newin .65s cubic-bezier(.34,1.56,.64,1) .8s both; }
+#lvMsg { margin: 12px 0 0; font-size: 16px; font-weight: 500; color: #ffdcc2; animation: fadein .3s .95s both; }
+#lvup .btn { margin-top: 24px; min-width: 168px; min-height: 52px; font-size: 16px; background: #ffb77c; color: #4c2700; animation: fadein .3s 1s both; }
+.burst { position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; pointer-events: none; opacity: 0; animation: burst 1s cubic-bezier(.1,.7,.3,1) both; box-shadow: 0 0 8px currentColor; }
+@keyframes burst { 0% { opacity: 1; transform: translate(0,0) scale(1.4); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.3); } }
+@keyframes rays { to { transform: rotate(360deg); } }
+@keyframes raysin { from { opacity: 0; scale: .2; } }
+@keyframes lvpop { from { opacity: 0; transform: scale(.3); } }
+@keyframes flash { 0% { opacity: 0; } 25% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes oldout { to { opacity: .45; transform: scale(.75); } }
+@keyframes newin { from { opacity: 0; transform: scale(2.6) rotate(-8deg); } }
+@keyframes shine { to { text-shadow: 0 0 34px rgba(255,200,120,1), 0 3px 0 #8f4c00; } }
+@media (max-width: 380px) { .kpi b { font-size: 20px; } .kpi { padding: 6px 8px; } .lvlabel { font-size: 38px; } .lvnums .new { font-size: 80px; } }
+@media (prefers-reduced-motion: reduce) { .burst, #lvup .rays, #lvup .flash { display: none !important; } }
+
+/* 見える化タブ(スプレッドシートの習慣トラッカー風。緑で達成を示す) */
+.viz { --g: var(--easy); --g-c: var(--easy-c); --on-g-c: var(--on-easy-c); }
+.mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 12px; }
+.mnav h2 { font-size: 22px; line-height: 28px; font-weight: 500; }
+.mnav .btn { min-width: 48px; }
+.vtiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.vtile { background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-lg); padding: 10px 12px; min-width: 0; }
+.vtile b { display: block; font-size: 26px; line-height: 32px; font-weight: 700; color: var(--g); }
+.vtile span { font-size: 12px; line-height: 16px; color: var(--on-sfv); }
+.vprog { margin-top: 10px; background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-lg); padding: 10px 12px; }
+.vprog .h { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.vprog .lin { height: 14px; background: var(--sc-highest); }
+.vprog .lin i { background: linear-gradient(90deg, var(--g), color-mix(in srgb, var(--g) 60%, var(--g-c))); }
+.trk { overflow-x: auto; background: var(--sc-lowest); border: 1px solid var(--olv); border-radius: var(--r-lg); scrollbar-width: thin; }
+.trk table { border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.trk th, .trk td { padding: 0; text-align: center; height: 26px; min-width: 24px; border-bottom: 1px solid var(--sc-high); }
+.trk thead th { position: sticky; top: 0; background: var(--sc); color: var(--on-sfv); font-weight: 500; line-height: 13px; padding: 4px 0; }
+.trk thead th.we { color: var(--hard); }
+.trk thead th.td { color: var(--on-g-c); background: var(--g-c); }
+.trk .nm { position: sticky; left: 0; z-index: 1; background: var(--sc-lowest); text-align: left; padding: 0 8px; min-width: 96px; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; border-right: 1px solid var(--olv); }
+.trk thead .nm { background: var(--sc); z-index: 2; }
+.trk .pc { position: sticky; right: 0; background: var(--sc-lowest); font-weight: 700; padding: 0 6px; border-left: 1px solid var(--olv); min-width: 38px; }
+.trk thead .pc { background: var(--sc); }
+.c { display: inline-grid; place-content: center; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--ol); vertical-align: middle; }
+.c.f { background: var(--g); border-color: var(--g); color: #fff; animation: pop .35s cubic-bezier(.2,0,0,1.4) both; }
+.c.f::after { content: ""; width: 5px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.c.h { background: var(--g-c); border-color: var(--g); }
+.c.x { border: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--olv); }
+.c.fu { border-style: dashed; border-color: var(--olv); }
+td.td { background: color-mix(in srgb, var(--g-c) 35%, transparent); }
+.trk tfoot td { background: var(--sc); height: 54px; vertical-align: bottom; padding-bottom: 4px; border-bottom: 0; }
+.trk tfoot td i { display: block; width: 12px; margin: 0 auto; border-radius: 3px 3px 1px 1px; background: var(--g); }
+.trk tfoot .nm, .trk tfoot .pc { background: var(--sc); vertical-align: middle; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.vchart { background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-lg); padding: 10px 8px 6px; }
+.vchart svg { display: block; width: 100%; height: auto; }
+.vchart .lg { display: flex; gap: 14px; font-size: 12px; color: var(--on-sfv); padding: 0 6px 6px; }
+.vchart .lg i { display: inline-block; width: 12px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.ga { background: var(--sc-low); border-radius: var(--r-lg); padding: 4px 12px; }
+.gar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; padding: 9px 0; border-bottom: 1px solid var(--olv); font-size: 13px; }
+.gar:last-child { border-bottom: 0; }
+.gar .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gar .v { color: var(--on-sfv); }
+.gar .v b { color: var(--on-sf); }
+.gbar { grid-column: 1 / 3; position: relative; height: 10px; border-radius: var(--r-full); background: var(--sc-highest); }
+.gbar .goal { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: color-mix(in srgb, var(--g) 22%, transparent); }
+.gbar .act { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--g); transition: width .5s cubic-bezier(.2,0,0,1); }
+@media (max-width: 380px) { .vtile b { font-size: 22px; } .trk .nm { min-width: 80px; } }
+
+.klist { background: var(--sc-low); border-radius: var(--r-lg); padding: 2px 12px; }
+.krow { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--olv); }
+.krow:last-child { border-bottom: 0; }
+.krow .kd { display: grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sc-highest); font-size: 13px; font-weight: 700; }
+.krow .kn { font-size: 14px; line-height: 20px; min-width: 0; overflow-wrap: anywhere; }
+.krow .kn small { display: block; font-size: 12px; line-height: 16px; color: var(--on-sfv); }
+.krow.ok .kd { background: var(--easy-c); color: var(--on-easy-c); }
+.krow.ok .kn small { color: var(--easy); font-weight: 700; }
+.krow.ok .kn { color: var(--on-sfv); }
+.krow.late .kd { background: var(--err-c); color: var(--on-err-c); }
+.krow.late .kn small { color: var(--err); font-weight: 700; }
+.krow.now .kd { background: var(--pri-c); color: var(--on-pri-c); }
+.kbtn { display: grid; place-content: center; width: 44px; height: 44px; border-radius: var(--r-md); border: 2px solid var(--ol); background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.kbtn[aria-pressed="true"] { background: var(--easy); border-color: var(--easy); }
+.c.kc { padding: 0; cursor: pointer; font: inherit; color: #fff; }
+.c.kc.fu { background: transparent; }
+.c.ng { background: var(--err-c); border-color: var(--err); color: var(--err); font-size: 11px; font-weight: 700; line-height: 1; }
+/* スマホの claude.ai では枠が中身の高さまで伸びて fixed が効かない。そのときは見えている範囲の下端にタブを置く(.float) */
+.tabs.float { position: absolute; bottom: auto; transition: top .15s ease-out, transform .25s cubic-bezier(.2,0,0,1); }
+.wk { overflow-x: auto; margin: 0 -4px; padding: 0 4px 8px; -webkit-overflow-scrolling: touch; }
+.wkg { display: grid; grid-template-columns: 40px repeat(7, minmax(96px, 1fr)); min-width: 720px; gap: 0 4px; }
+.wkh { position: sticky; top: 0; z-index: 1; text-align: center; font-size: 13px; font-weight: 700; padding: 6px 0; background: var(--sf); color: var(--on-sfv); }
+.wkh.td { color: var(--on-sec-c); background: var(--sec-c); border-radius: var(--r-sm); }
+.wkh small { display: block; font-weight: 400; font-size: 11px; line-height: 14px; }
+.wkt, .wkc { position: relative; height: calc(var(--hrs) * 36px); }
+.wkt span { position: absolute; right: 4px; font-size: 11px; color: var(--ol); transform: translateY(-50%); }
+.wkc { background: repeating-linear-gradient(to bottom, var(--olv) 0 1px, transparent 1px 36px); background-color: var(--sc-low); border-radius: var(--r-sm); }
+.wkc.td { outline: 2px solid var(--sec); outline-offset: 1px; }
+.wb { position: absolute; left: 2px; right: 2px; overflow: hidden; border-radius: 6px; padding: 2px 5px; font-size: 11px; line-height: 14px; box-shadow: var(--e1); }
+.wb b { display: block; font-size: 10px; font-weight: 400; opacity: .8; }
+.wb.tc { background: var(--mid-c); color: var(--on-mid-c); }
+.wb.tk { background: var(--hard-c); color: var(--on-hard-c); }
+.wb.te { background: var(--easy-c); color: var(--on-easy-c); }
+.wb.tw { background: var(--ter-c); color: var(--on-ter-c); }
+.wb.tl { background: var(--sc-highest); color: var(--on-sfv); }
+.wb.tf { background: transparent; color: var(--on-sfv); box-shadow: none; border: 1px dashed var(--ol); }
+.wb.wdone { opacity: .55; text-decoration: line-through; }
+.wleg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--on-sfv); margin: 4px 0 10px; }
+.wleg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.tabs { transition: transform .25s cubic-bezier(.2,0,0,1); }
+.tabs.hide { transform: translateY(100%); }
+/* スマホ幅では、下のタブ欄をやめて上に置く(claude.ai のスマホ版では下に固定できないため) */
+.tabs-top { display: none; }
+@media (max-width: 640px) {
+  .tabs { display: none !important; }
+  .tabs-top { display: block; position: sticky; top: 0; z-index: 4; background: var(--sc); padding: 4px 4px 2px; margin: 0 0 8px; }
+  .tabs-top nav { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2px; max-width: 640px; margin: 0 auto; }
+  .tabs-top button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; border: 0; background: transparent; color: var(--on-sfv); font: 500 11px/14px var(--f); padding: 4px 0; border-radius: var(--r-md); }
+  .tabs-top button.on { color: var(--on-sec-c); background: var(--sec-c); font-weight: 700; }
+  body { padding-bottom: 16px !important; }
+}
+.trk .kt th:not(.nm), .trk .kt td:not(.nm) { min-width: 48px; }
+/* 黒×金の部品(12/8 作り直し) */
+body { letter-spacing: .02em; }
+.appbar { padding-bottom: 8px; }
+.appbar h1 { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: .28em; text-transform: uppercase; }
+.appbar .logo { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-family: var(--serif); font-size: 17px; border-radius: 50%; }
+.sec h2, .mnav h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: .06em; }
+.sec { border-bottom: 1px solid var(--hair); padding-bottom: 8px; }
+.dash, .hero { background: var(--hero-bg); color: var(--hero-fg); border: 1px solid var(--hero-line); border-radius: var(--r-lg); padding: 18px; box-shadow: var(--hero-sh); }
+.dash .over { letter-spacing: .24em; text-transform: uppercase; color: var(--hero-acc); font-size: 11px; }
+.dash .dtitle { color: var(--hero-sub); }
+.dash .dtitle b { color: var(--hero-fg); }
+.dtitle b, .xpbig .num, .ring .mid b, .kpi b, .pill .num, .vtile b, .lvrow .lbl b { font-family: var(--serif); font-weight: 500; }
+.dash .ring .trk { stroke: var(--hero-line); }
+.dash .ring .bar { stroke: var(--hero-acc); stroke-linecap: butt; }
+.dash .ring .mid span { color: var(--hero-sub); letter-spacing: .1em; }
+.dash .kpi { background: transparent; color: var(--hero-fg); border: 1px solid var(--hero-line); border-radius: var(--r-sm); }
+.dash .kpi span { color: var(--hero-sub); }
+.dash .kpi.hi b { color: var(--hero-acc); }
+.dash .kpi.ok { background: color-mix(in srgb, var(--hero-acc) 14%, transparent); border-color: color-mix(in srgb, var(--hero-acc) 50%, transparent); }
+.dash .kpi.ok span { color: var(--hero-fg); }
+.dash .lin { background: var(--hero-line); height: 4px; }
+.dash .lin i { background: var(--hero-acc); }
+.dash .lvrow .lbl { color: var(--hero-sub); }
+.dash .lvrow .lbl b { color: var(--hero-fg); }
+.dash .chart { background: transparent; border-color: var(--hero-line); border-radius: var(--r-md); }
+.dash .chart h3 { color: var(--hero-fg); }
+.dash .chart h3 span, .dash .mbars div { color: var(--hero-sub); }
+.dash .mbars i { background: var(--hero-line); border-radius: 2px 2px 0 0; }
+.dash .mbars .on i { background: var(--hero-acc); }
+.dash .mbars .on, .dash .mbars .num { color: var(--hero-fg); }
+.lvchip { border-radius: var(--r-xs); background: transparent; color: var(--hero-acc); border: 1px solid var(--hero-acc); letter-spacing: .16em; }
+.q { background: var(--card); border-color: var(--hair); border-radius: var(--r-md); }
+.q .stripe { width: 2px; justify-self: center; }
+.q .t { font-weight: 500; }
+.tag { border-radius: var(--r-xs); height: 22px; letter-spacing: .06em; }
+.q.full { background: var(--pri-c); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.q.min { background: var(--sc-high); }
+.btn { border-radius: var(--r-sm); letter-spacing: .1em; border-color: var(--ol); }
+.btn.go { background: var(--pri); color: var(--on-pri); }
+.q .btn.chk { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.gh { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.gh.done .num { border-radius: var(--r-xs); }
+.allbar .lin, .lin { height: 4px; }
+.allbar .lin i { background: var(--accent); }
+.dots i.f { background: var(--accent); border-color: var(--accent); }
+.dots i.h { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
+.tabs { background: var(--sf); border-top: 1px solid var(--hair); }
+.tabs button { letter-spacing: .08em; }
+.tabs button.on { color: var(--accent); }
+.tabs button.on .ind { background: transparent; color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); border-radius: 0; }
+.tabs-top { background: color-mix(in srgb, var(--sf) 90%, transparent) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair); }
+.tabs-top button { letter-spacing: .06em; }
+.tabs-top button.on { background: transparent !important; color: var(--accent) !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--accent); }
+.gridbox, .rank, .klist, .ga, .row, .swrow, .bars, .chart, .vtile, .vprog, .vchart, .mcard { border-radius: var(--r-md); }
+.chart, .vtile, .vprog, .vchart, .trk { border-color: var(--hair); }
+.cell { border-radius: 2px; }
+.cell.ok { background: var(--accent); color: var(--on-pri); }
+#clear > div { border: 1px solid var(--hair); border-radius: var(--r-lg); }
+#clear .big { font-family: var(--serif); letter-spacing: .08em; }
+#toast { border-radius: var(--r-sm); }
+.dtitle b, .xpbig .num, .ring .mid b, .kpi b, .pill .num, .vtile b, .lvrow .lbl b, .num { font-variant-numeric: lining-nums tabular-nums; }
+.dash .pill, .hero .pill { background: transparent; color: var(--hero-fg); border: 1px solid var(--hero-line); border-radius: var(--r-sm); }
+.dash .pill .ic, .hero .pill .ic { color: var(--hero-acc); }
+body { font-weight: 500; }
+.sec h2, .mnav h2 { font-family: "Shippori Mincho B1", "Bodoni Moda", serif; font-weight: 600; }
+.appbar h1 { font-weight: 500; }
+.q .t, .btn, .tabs button, .tabs-top button, .gh, .tag { font-weight: 600; }
+#lvup { background: radial-gradient(circle at 50% 45%, #4a3c1c 0%, #1a150b 45%, #0b0a08 75%); }
+.lvlabel, .lvnums { font-family: var(--serif); }
+.lvlabel { text-shadow: 0 0 18px rgba(214,182,106,.9), 0 3px 0 #5a4520; }
+.lvnums .new { text-shadow: 0 0 28px rgba(214,182,106,.9), 0 5px 0 #5a4520; }
+#lvup .btn { background: #d6b66a; color: #17120a; }
+/* ホーム画面から全画面で開いたとき:時計の帯を黒で埋め、上のタブ欄はその下に止める(ブラウザでは高さ0で何も起きない) */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--sf); z-index: 6; pointer-events: none; }
+@media (max-width: 640px) { .tabs-top { top: env(safe-area-inset-top); } }
+#dataBox { min-height: 120px; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header class="appbar"><span class="logo" aria-hidden="true">F</span><h1>Forge</h1></header>
+<div class="tabs-top"><nav id="tabsTop" aria-label="タブ"></nav></div>
+<div id="app"></div>
+<div class="tabs"><nav id="tabs"></nav></div>
+<div id="toast" role="status"></div>
+<div id="clear" role="dialog" aria-label="今日クリア"><div><div class="flame"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.6 3.2-1.2 4.8-2.8 6.6C7.6 10.4 6 12.3 6 15a6 6 0 0 0 12 0c0-2-.9-3.6-2-4.8-.2 1.4-.8 2.3-1.7 2.8.5-3.6-.4-7.7-2.3-11z"/></svg></div><div class="big">今日クリア</div><p id="clearMsg"></p><div class="acts"><button class="btn go" id="clearOk">続ける</button></div></div></div>
+
+<div id="lvup" role="dialog" aria-modal="true" aria-labelledby="lvTitle"><div class="flash"></div><div class="rays"></div><div class="lvbox"><div class="lvlabel" id="lvTitle">LEVEL UP</div><div class="lvsub">レベルが上がった</div><div class="lvnums"><span class="old num" id="lvOld"></span><span class="arr" aria-hidden="true">→</span><span class="new num" id="lvNew"></span></div><p id="lvMsg"></p><button class="btn go" id="lvOk">やった!</button></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var XP = { 1: 5, 2: 20, 3: 50 };
+  var DIFF = { 1: 'Easy', 2: 'Normal', 3: 'Hard' };
+  var CARDS = [
+    [1, '自信', '最初の1日をやりきった。ここから始まる。'],
+    [3, '規律', '3日続いた。迷う時間が減ってきた。'],
+    [7, '集中', '1週間。やることが決まっていると、頭が静かになる。'],
+    [10, '強さ', '10日。できない日があっても、戻ってきたことが強さ。'],
+    [14, '知恵', '2週間。朝の流れが体に入ってきた。'],
+    [21, '自信', '3週間。自分との約束を守れている。'],
+    [30, '規律', '30日。もう「やる気」に頼っていない。'],
+    [40, '集中', '40日。環境が味方になっている。'],
+    [50, '強さ', '50日。ゴールが見えてきた。'],
+    [60, '知恵', '60日。続け方を知っている。'],
+    [66, '完走', '66日。習慣は、あなたの一部になった。']
+  ];
+  var DEFAULT_HABITS = [
+    { id: 'h1', name: '起床 6:30(守りは7:30まで)', diff: 2, group: 'am', core: true },
+    { id: 'w1', name: '5:00に起きる', note: '週に1回。曜日はその週の都合で', diff: 2, group: 'am', core: false, weekly: true },
+    { id: 's1', name: '水を1杯飲む', diff: 1, group: 'am', core: false },
+    { id: 's2', name: '外の光を浴びる(玄関の外に2分・ランの日はそれでOK)+部屋の電気を全部つける', diff: 1, group: 'am', core: false },
+    { id: 's9', name: 'ベッドメイキング', diff: 1, group: 'am', core: false },
+    { id: 's3', name: '着替え・寝ぐせを直す', diff: 1, group: 'am', core: false },
+    { id: 'h2', name: '朝の運動(筋トレかラン 6:45)', diff: 3, group: 'am', core: true },
+    { id: 's4', name: '朝食(運動のあと)', diff: 1, group: 'am', core: false },
+    { id: 's10', name: '掃除機をかける(朝・週2)', diff: 1, group: 'am', core: false, days: [1, 4] },
+    { id: 'e1', name: '電磁気学Ⅲ 中間の対策 1時間(12/16 9:00 本番)', diff: 3, group: 'day', core: false, to: '2026-12-15' },
+    { id: 'h3', name: '英語 30分(TOEIC:単語+リスニング。12/15までは15分でOK)', diff: 3, group: 'day', core: true },
+    { id: 'm1', name: 'TOEIC 模試を1回(2時間・本番と同じ時間配分で)', diff: 3, group: 'day', core: false, days: [0], from: '2027-02-14', to: '2027-02-28' },
+    { id: 'x1', name: '英語 +1時間(月・木は家にいる日。長文か模試の続き)', diff: 2, group: 'day', core: false, days: [1, 4], from: '2026-12-17', to: '2027-01-24' },
+    { id: 't2', name: '英語を声に出す 10分(シャドーイング・独り言英語)', diff: 1, group: 'day', core: false },
+    { id: 'k1', name: '課題:電磁気学→応用英語(9:00〜12:00)', diff: 3, group: 'day', core: false, days: [1], to: '2026-12-13' },
+    { id: 'k2', name: '課題:実験(帰宅後 16:00〜19:00)', diff: 3, group: 'day', core: false, days: [2], to: '2026-12-13' },
+    { id: 'k3', name: '課題:量子力学Ⅱ(8:00〜11:30・出発前)', diff: 3, group: 'day', core: false, days: [3], to: '2026-12-13' },
+    { id: 'k4', name: '課題:力学演習(9:00〜12:00)', diff: 3, group: 'day', core: false, days: [4], to: '2026-12-13' },
+    { id: 'k5', name: '課題:AI実践基礎(13:00〜16:30・バイト前)', diff: 3, group: 'day', core: false, days: [4], to: '2026-12-13' },
+    { id: 'k6', name: '課題:海洋工学(8:00〜11:30・出発前)', diff: 3, group: 'day', core: false, days: [5], to: '2026-12-13' },
+    { id: 'k7', name: '課題:物理数学演習(9:00〜12:00・バイト前)', diff: 3, group: 'day', core: false, days: [6], to: '2026-12-13' },
+    { id: 'k8', name: '課題:確率統計+やり残し(予備日)', diff: 3, group: 'day', core: false, days: [0], to: '2026-12-13' },
+    { id: 'j1', name: '課題:物理数学演習→AI実践基礎→海洋工学(月・家で。9:00〜17:00)', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j2', name: '課題:電磁気学Ⅰ+応用英語(火 14:30〜・授業のあと)', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j4', name: '課題:実験(木・家で。9:00〜12:00)', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j5', name: '課題:量子力学Ⅱ(木・家で。13:00〜16:00)', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j7', name: '課題:力学演習+確率統計(土 9:00〜13:00・バイト前)', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j8', name: '課題:やり残しだけ(日・予備日。無ければ休み)', diff: 3, group: 'day', core: false, days: [0], from: '2026-12-14', to: '2027-02-07' },
+    { id: 's5', name: '読書 15分(通学中でOK)', diff: 2, group: 'day', core: true },
+    { id: 'h4', name: 'リール動画 1時間以内', diff: 2, group: 'day', core: true },
+    { id: 's13', name: '遅番の帰りはスマホを見ずに風呂へ', diff: 1, group: 'pm', core: false, days: [6] },
+    { id: 's6', name: 'お風呂に入る', diff: 1, group: 'pm', core: true },
+    { id: 's7', name: 'スキンケア', diff: 1, group: 'pm', core: false },
+    { id: 's8', name: 'マッサージ・ストレッチ 5分', diff: 1, group: 'pm', core: false },
+    { id: 'h6', name: 'スマホを充電器へ・翌朝の準備', diff: 1, group: 'pm', core: false },
+    { id: 'h5', name: '就寝 0:00(守り1:00)', diff: 2, group: 'pm', core: true }
+  ];
+  // TOEIC(2027-03-06・目標800点)に向けて、メインの英語の中身を時期で切り替える。名前を自分で変えたら切り替えない
+  var EN_PLAN = [
+    ['2026-12-06', '英語 30分', 'TOEIC の単語とリスニング。12/15 までは15分で十分'],
+    ['2026-12-17', '英語 1時間', 'TOEIC 基礎。単語30分と Part5 文法30分'],
+    ['2026-12-25', '英語 1時間半', '冬休み。単語、Part5、リスニング Part1・2'],
+    ['2027-01-04', '英語 1時間', '公式問題集でリスニング Part2〜4 と長文 Part7'],
+    ['2027-01-25', '英語 30分', '期末前は単語とリスニングだけ。試験勉強が先'],
+    ['2027-02-11', '英語 2時間', '春休み。時間を計って解き、間違いを復習'],
+    ['2027-03-07', '英語 30分', '英会話。よく使う表現を声に出して覚える']
+  ];
+  var EN_OLD = ['英語 30分(TOEIC:単語+リスニング。12/15までは15分でOK)', '英語 1時間(TOEIC 基礎:単語30分+Part5 文法30分)', '英語 1時間半(冬休み 〜1/3:単語+Part5+リスニング Part1・2)', '英語 1時間(TOEIC:公式問題集でリスニング Part2〜4・長文 Part7)', '英語 30分(期末 2/2〜2/9 の前:単語とリスニングだけ。試験勉強が先)', '英語 2時間(春休み:時間を計って解く+間違いの復習)', '英語 30分(英会話:よく使う表現を声に出して覚える)', '英語 1時間(TOEIC 仕上げ:時間を計って解く+間違いの復習)'];
+  function enPhase(s) {
+    var names = EN_PLAN.map(function (p) { return p[1]; }).concat(EN_OLD), cur = EN_PLAN[0];
+    EN_PLAN.forEach(function (p) { if (today >= p[0]) cur = p; });
+    (s.habits || []).forEach(function (h) { if (h.id === 'h3' && names.indexOf(h.name) >= 0) { h.name = cur[1]; h.note = cur[2]; } });
+  }
+  // 名前の「(…)」は説明(note)に分ける。名前を短く、説明は小さく下に出す
+  function splitNote(h) {
+    if (h.id === 's2' && /^外の光を浴びる[((]/.test(h.name)) { h.name = '外の光を浴びる'; h.note = '玄関の外に2分。ランの日はそれで十分。部屋の電気も全部つける'; return; }
+    var m = /^(.*?)\s*[((]([^()()]*)[))]\s*$/.exec(h.name || '');
+    if (m && m[1]) { h.name = m[1]; if (!h.note) h.note = m[2]; }
+  }
+  var GROUPS = [['am', 'Morning'], ['day', 'Day'], ['pm', 'Night']];
+  var GNAME = { am: '朝', day: '日中', pm: '夜' };
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  // その日にやる習慣か(days が無ければ毎日)
+  function onDay(h, d) {
+    if ((h.from && d < h.from) || (h.to && d > h.to)) return false;
+    if (h.weekly) {
+      // 週1の習慣:その週にやった日だけ、まだなら今日だけ出す
+      var m0 = monday(d), hit = null;
+      for (var k = 0; k < 7; k++) { var dd = addDays(m0, k), lg = state && state.log && state.log[dd]; if (lg && lg.done && lg.done[h.id]) { hit = dd; break; } }
+      return hit ? d === hit : d === today;
+    } return !h.days || !h.days.length || h.days.indexOf(parse(d).getDay()) >= 0; }
+  function habitsOn(d) { return state.habits.filter(function (h) { return onDay(h, d); }); }
+  // 古い記録(習慣6つ)に、時間帯と小さなクエストを足す。保存時刻は変えない(他の端末の新しい記録を消さないため)
+  function migrate(s) {
+    if (!s || !s.habits) return s;
+    if ((s.ver || 1) < 2) {
+      var has = {};
+      s.habits.forEach(function (h) { has[h.id] = 1; });
+      var out = [];
+      DEFAULT_HABITS.forEach(function (d) {
+        if (has[d.id]) { var h = s.habits.filter(function (x) { return x.id === d.id; })[0]; out.push(Object.assign({ group: d.group, core: d.core }, h)); }
+        else if (!d.core) out.push(Object.assign({}, d));
+      });
+      s.habits.forEach(function (h) { if (!DEFAULT_HABITS.some(function (d) { return d.id === h.id; })) out.push(Object.assign({ group: 'day', core: true }, h)); });
+      s.habits = out; s.ver = 2;
+    }
+    if (s.ver < 3) {
+      // 12/6:ベッドメイキング・掃除機・曜日ごとの課題などを足す(自分で消した物は戻さない仕組みが無いので、この1回だけ)
+      var ids = {};
+      s.habits.forEach(function (h) { ids[h.id] = 1; if (h.id === 'h5' && h.name === '就寝 23:30(守りは0:30まで)') h.name = '就寝 23:30(守り0:30・遅番の日は1:00まで)'; });
+      var merged = [];
+      DEFAULT_HABITS.forEach(function (d) { if (ids[d.id]) merged.push(s.habits.filter(function (x) { return x.id === d.id; })[0]); else if (!d.core || d.id === 's5' || d.id === 's6') merged.push(Object.assign({}, d)); });
+      s.habits.forEach(function (h) { if (!DEFAULT_HABITS.some(function (d) { return d.id === h.id; })) merged.push(h); });
+      s.habits = merged; s.ver = 3;
+    }
+    if (s.ver < 4) {
+      // 12/6:メインを起床・運動・勉強・リール・読書・お風呂・就寝の7つに。課題はむずかしい(XP大)へ
+      var CORE4 = { h1: 1, h2: 1, h3: 1, h4: 1, s5: 1, s6: 1, h5: 1 };
+      s.habits.forEach(function (h) {
+        if (h.id in CORE4) h.core = true; else if (h.id === 'h6') h.core = false;
+        if (h.id === 's5') h.diff = 2;
+        if (/^k\d$/.test(h.id)) h.diff = 3;
+      });
+      s.ver = 4;
+    }
+    if (s.ver < 6) {
+      // 12/6:部屋に日光が入らないので、朝の光は外で浴びる
+      s.habits.forEach(function (h) { if (h.id === 's2' && h.name === 'カーテンを開けて朝日を浴びる') h.name = '外の光を浴びる(玄関の外に2分・ランの日はそれでOK)+部屋の電気を全部つける'; });
+    }
+    if (s.ver < 5) {
+      // 12/6:よしむの希望で、2026-12-06 を1日目にする(1回だけ)
+      if (!s.start || s.start < '2026-12-06') s.start = '2026-12-06';
+      s.ver = 5;
+    }
+    if (s.ver < 6) {
+      s.ver = 6;
+    }
+    if (s.ver < 7) {
+      // 12/8:課題の重複(s11・s12)を外す。掃除機は朝・月木の週2。勉強を英語(TOEIC・会話)に、12/16 までは電磁気学演習3の対策を足す
+      s.habits = s.habits.filter(function (h) { return h.id !== 's11' && h.id !== 's12'; });
+      s.habits.forEach(function (h) {
+        if (h.id === 's10') { h.name = '掃除機をかける(朝・週2)'; h.group = 'am'; h.days = [1, 4]; }
+        if (h.id === 'h3' && /^勉強/.test(h.name)) h.name = '英語 30分(TOEIC:単語+リスニング。12/15までは15分でOK)';
+      });
+      ['e1', 't2'].forEach(function (id) {
+        if (s.habits.some(function (h) { return h.id === id; })) return;
+        var d = DEFAULT_HABITS.filter(function (x) { return x.id === id; })[0], at = s.habits.map(function (h) { return h.id; }).indexOf('h3');
+        s.habits.splice(at < 0 ? s.habits.length : id === 'e1' ? at : at + 1, 0, Object.assign({}, d));
+      });
+      s.ver = 7;
+    }
+    if (s.ver < 8) {
+      // 12/8:TOEIC 3/6 に向けた日曜の模試(2月)を足す
+      if (!s.habits.some(function (h) { return h.id === 'm1'; })) {
+        var at8 = s.habits.map(function (h) { return h.id; }).indexOf('h3');
+        s.habits.splice(at8 < 0 ? s.habits.length : at8 + 1, 0, Object.assign({}, DEFAULT_HABITS.filter(function (x) { return x.id === 'm1'; })[0]));
+      }
+      s.ver = 8;
+    }
+    if (s.ver < 9) {
+      s.habits.forEach(function (h) { if (h.id === 'm1') h.from = '2027-02-14'; if (h.id === 'e1' && h.name === '電磁気学演習3の対策 1時間(12/16 本番)') h.name = '電磁気学Ⅲ 中間の対策 1時間(12/16 9:00 本番)'; });
+      s.ver = 9;
+    }
+    if (s.ver < 10) {
+      // 12/8:課題は「出た日(授業のあと)」に仕上げる。12/14 から曜日を時間割に合わせた j1〜j8 に切り替える
+      s.habits.forEach(function (h) { if (/^k\d$/.test(h.id) && !h.to) h.to = '2026-12-13'; });
+      var hasJ = {}; s.habits.forEach(function (h) { hasJ[h.id] = 1; });
+      var ids10 = s.habits.map(function (h) { return h.id; }), at10 = Math.max(ids10.lastIndexOf('k8'), ids10.lastIndexOf('k7')) + 1 || s.habits.length;
+      DEFAULT_HABITS.filter(function (d) { return /^j\d$/.test(d.id) && !hasJ[d.id]; }).forEach(function (d, k) { s.habits.splice(at10 + k, 0, Object.assign({}, d)); });
+      s.ver = 10;
+    }
+    if (s.ver < 11) {
+      // 12/8:月・木は出席不要(家で一日使える)、水の2限も不要。月曜の課題はまとめて月に、木は実験と量子Ⅱ。月・木は英語を1時間足す
+      s.habits = s.habits.filter(function (h) { return h.id !== 'j3' && h.id !== 'j6'; });
+      s.habits.forEach(function (h) { var d = DEFAULT_HABITS.filter(function (x) { return x.id === h.id; })[0]; if (d && /^j[145]$/.test(h.id)) h.name = d.name; });
+      if (!s.habits.some(function (h) { return h.id === 'x1'; })) {
+        var at11 = s.habits.map(function (h) { return h.id; }).indexOf('t2');
+        s.habits.splice(at11 < 0 ? s.habits.length : at11, 0, Object.assign({}, DEFAULT_HABITS.filter(function (x) { return x.id === 'x1'; })[0]));
+      }
+      s.ver = 11;
+    }
+    if (s.ver < 12) {
+      // 12/8:就寝を 0:00(守り1:00)に。1日の区切りを朝4時に
+      s.habits.forEach(function (h) { if (h.id === 'h5' && /^就寝 23:30/.test(h.name)) h.name = '就寝 0:00(守り1:00)'; });
+      s.ver = 12;
+    }
+    if (s.ver < 13) {
+      // 12/8:週1の早起き(5:00)を足す
+      if (!s.habits.some(function (h) { return h.id === 'w1'; })) {
+        var at13 = s.habits.map(function (h) { return h.id; }).indexOf('h1');
+        s.habits.splice(at13 + 1, 0, Object.assign({}, DEFAULT_HABITS.filter(function (x) { return x.id === 'w1'; })[0]));
+      }
+      s.ver = 13;
+    }
+    s.habits.forEach(splitNote);
+    enPhase(s);
+    s.habits.forEach(function (h) { if (!GNAME[h.group]) h.group = 'day'; if (typeof h.core !== 'boolean') h.core = true; });
+    return s;
+  }
+
+  var IC = {
+    flame: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.6 3.2-1.2 4.8-2.8 6.6C7.6 10.4 6 12.3 6 15a6 6 0 0 0 12 0c0-2-.9-3.6-2-4.8-.2 1.4-.8 2.3-1.7 2.8.5-3.6-.4-7.7-2.3-11z"/></svg>',
+    trophy: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3c0 2.2-1.6 4-3.7 4.4A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.7 12.4C5.6 12 4 10.2 4 8V5h3zM6 7v1c0 .9.5 1.6 1.2 2A9 9 0 0 1 7 8V7zm12 0h-1v1a9 9 0 0 1-.2 2c.7-.4 1.2-1.1 1.2-2z"/></svg>',
+    check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    sword: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 3v6l-9 9-2-2-3 3-2-2 3-3-2-2 9-9zM4 17l3 3-2 2H2v-3z"/></svg>',
+    cal: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10zm2 2h3v3H8z"/></svg>',
+    map: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7 7 .8-5.3 4.7L18.2 22 12 18l-6.2 4 1.5-7.5L2 9.8 9 9z"/></svg>',
+    book: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zm2 2v12.2c.3-.1.6-.2 1-.2h9V5zm1 14h9v1H8z"/></svg>',
+    chart: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h2v16h16v2H3zm4 10h3v5H7zm5-6h3v11h-3zm5 3h3v8h-3z"/></svg>',
+    gear: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2h4l.6 2.8 2.2 1.3 2.7-.9 2 3.5-2.1 1.9v2.8l2.1 1.9-2 3.5-2.7-.9-2.2 1.3L14 22h-4l-.6-2.8-2.2-1.3-2.7.9-2-3.5 2.1-1.9v-2.8L2.5 8.7l2-3.5 2.7.9 2.2-1.3zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>'
+  };
+  var TABIC = { today: 'sword', week: 'cal', viz: 'chart', program: 'map', journal: 'book', settings: 'gear' };
+  var state = null, vm = 0, tab = 'today', saveTimer = null, uid = null, dbRef = null, sel = null;
+  var LS = 'life66.v1';
+
+  function ymd(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function diff(a, b) { return Math.round((parse(a) - parse(b)) / 86400000); }
+  // 1日の区切りは朝4時(0時を過ぎても、4時までは前の日として記録できる)
+  var DAY_CUT = 4;
+  function dayKey() { return ymd(new Date(Date.now() - DAY_CUT * 3600e3)); }
+  var today = dayKey();
+  function rollDay() { var k = dayKey(); if (k !== today) { today = k; enPhase(state); render(); } }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) rollDay(); });
+  window.addEventListener('focus', rollDay);
+  setInterval(rollDay, 60000);
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function fresh() { return { ver: 13, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
+  function entry(d) { if (!state.log[d]) state.log[d] = { done: {}, note: '', mood: 0 }; return state.log[d]; }
+  // 合格はメインの習慣で判定する。小さなクエストは経験値と達成感のため
+  function cores(d) { var on = habitsOn(d || today), c = on.filter(function (h) { return h.core; }); return c.length ? c : on; }
+  function need(d) { return Math.max(1, Math.ceil(cores(d).length * 0.6)); }
+  function count(d) { var e = state.log[d]; if (!e) return 0; return cores(d).filter(function (h) { return e.done[h.id]; }).length; }
+  function countAll(d, list) { var e = state.log[d]; if (!e) return 0; return (list || habitsOn(d)).filter(function (h) { return e.done[h.id]; }).length; }
+  function passed(d) { return count(d) >= need(d); }
+  function xpOf(d) {
+    var e = state.log[d]; if (!e) return 0; var t = 0;
+    state.habits.forEach(function (h) { var v = e.done[h.id]; if (v) t += v === 2 ? XP[h.diff] : Math.round(XP[h.diff] / 2); });
+    return t;
+  }
+  function totalXp() { return Object.keys(state.log).reduce(function (s, d) { return s + xpOf(d); }, 0); }
+  // レベル曲線:よい1日(約200XP)が何日目に届くかで決める。最初の週はほぼ毎日上がり(離脱が多い時期に小さな成功を重ねる)、
+  // 間隔は1日→最大5日まで少しずつ広げる(何日も上がらない時期を作らない)。66日目でLv22、その後は5日ごとに1つ。
+  var LV_DAY = [0, 0, 0.25, 1, 2, 3, 5, 7, 9, 11, 14, 17, 20, 24, 28, 32, 36, 41, 46, 51, 56, 61, 66];
+  function thr(L) { if (L <= 1) return 0; if (L < LV_DAY.length) return Math.round(LV_DAY[L] * 200); return (66 + 5 * (L - 22)) * 200; }
+  function level(x) { var L = 1; while (thr(L + 1) <= x) L++; return L; }
+  function dayNo() { return diff(today, state.start) + 1; }
+  function passedDays() { var n = 0; for (var i = 0; i < Math.min(dayNo(), 66); i++) if (passed(addDays(state.start, i))) n++; return n; }
+  // 1日抜けても続く。2日続けて抜けたら途切れる。今日が未達でもまだ途切れない。
+  function streak() {
+    var s = 0, miss = 0;
+    for (var d = today, i = 0; diff(d, state.start) >= 0 && i < 400; d = addDays(d, -1), i++) {
+      if (passed(d)) { s++; miss = 0; }
+      else if (d === today) { continue; }
+      else { miss++; if (miss >= 2) break; }
+    }
+    return s;
+  }
+
+  // 保存(データベースがあればそこへ、なければこの端末のみ)
+  function save(keep) {
+    if (!keep) state.updatedAt = Date.now();
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { if (dbRef) { try { dbRef.set(JSON.parse(JSON.stringify(state))); } catch (e) {} } }, 500);
+  }
+  function loadLocal() { try { var r = localStorage.getItem(LS); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+
+  function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function confetti() {
+    var cols = ['var(--pri)', 'var(--pri-c)', 'var(--ter)', 'var(--sec)', 'var(--mid)'];
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement('span'); s.className = 'spark';
+      s.style.left = (10 + Math.random() * 80) + 'vw'; s.style.top = '-10px';
+      s.style.background = cols[i % cols.length]; s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.animationDelay = (Math.random() * 0.3) + 's';
+      document.body.appendChild(s); setTimeout(function (el) { return function () { el.remove(); }; }(s), 2000);
+    }
+  }
+
+  function floatXp(id, val, n) {
+    var sid = window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/[^\w-]/g, '');
+    var b = document.querySelector('[data-a="mark"][data-id="' + sid + '"][data-v="' + val + '"]'); if (!b) return;
+    var r = b.getBoundingClientRect(), f = document.createElement('span'); f.className = 'xpf'; f.setAttribute('aria-hidden', 'true');
+    f.textContent = '+' + n + ' XP'; f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = r.top + 'px';
+    document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1100);
+  }
+  function mark(id, val) {
+    var e = entry(today), before = level(totalXp()), wasPass = passed(today);
+    e.done[id] = e.done[id] === val ? 0 : val;
+    if (!e.done[id]) delete e.done[id];
+    var gained = e.done[id] ? (e.done[id] === 2 ? XP[(state.habits.filter(function (h) { return h.id === id; })[0] || { diff: 1 }).diff] : Math.round(XP[(state.habits.filter(function (h) { return h.id === id; })[0] || { diff: 1 }).diff] / 2)) : 0;
+    var clearNow = !wasPass && passed(today) && !e.cleared;
+    if (clearNow) e.cleared = true;
+    save(); render();
+    if (gained) floatXp(id, val, gained);
+    var after = level(totalXp()), q = state.habits.filter(function (h) { return h.id === id; })[0];
+    if (after > before) lvUp(before, after, clearNow);
+    else if (gained && countAll(today) === habitsOn(today).length) toast('全クエスト制覇。完璧な1日');
+    else if (gained && q) { var gl = habitsOn(today).filter(function (h) { return h.group === q.group; }); if (countAll(today, gl) === gl.length) toast(GNAME[q.group] + 'のクエスト コンプリート'); }
+    if (clearNow && after <= before) showClear();
+  }
+  function showClear() {
+    confetti();
+    document.getElementById('clearMsg').textContent = count(today) + '個達成。連続 ' + streak() + ' 日。';
+    document.getElementById('clear').classList.add('show');
+  }
+
+  // 効果音とふるえ(この端末だけの設定。記録のデータには入れない)
+  var SFX = 'life66.sfx', pendClear = false;
+  function sfxOn() { try { return localStorage.getItem(SFX) !== '0'; } catch (e) { return true; } }
+  function chime() {
+    if (!sfxOn()) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) {
+        var ac = new C(), t0 = ac.currentTime + 0.05;
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) {
+          var o = ac.createOscillator(), g = ac.createGain(), st = t0 + i * 0.09, len = i === 4 ? 0.8 : 0.2;
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(0.12, st + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, st + len);
+          o.connect(g); g.connect(ac.destination); o.start(st); o.stop(st + len + 0.05);
+        });
+        setTimeout(function () { try { ac.close(); } catch (e) {} }, 1800);
+      }
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate([30, 60, 30, 60, 140]); } catch (e) {}
+  }
+  function burst() {
+    var o = document.getElementById('lvup'), cols = ['#ffb77c', '#ffdcc2', '#ffffff', '#e1e8b0', '#ffd27a'];
+    for (var i = 0; i < 36; i++) {
+      var sp = document.createElement('span'), a = i / 36 * Math.PI * 2, r = 120 + Math.random() * 120;
+      sp.className = 'burst'; sp.style.background = cols[i % cols.length]; sp.style.color = cols[i % cols.length];
+      sp.style.setProperty('--tx', (Math.cos(a) * r) + 'px'); sp.style.setProperty('--ty', (Math.sin(a) * r) + 'px');
+      sp.style.animationDelay = (0.8 + Math.random() * 0.15) + 's';
+      o.appendChild(sp); setTimeout(function (el) { return function () { el.remove(); }; }(sp), 2200);
+    }
+  }
+  function lvUp(from, to, clr, msg) {
+    pendClear = !!clr;
+    var o = document.getElementById('lvup');
+    document.getElementById('lvOld').textContent = from;
+    document.getElementById('lvNew').textContent = to;
+    document.getElementById('lvMsg').textContent = msg || ('次のレベルまで ' + (thr(to + 1) - totalXp()) + ' XP');
+    o.classList.remove('show'); void o.offsetWidth; o.classList.add('show');
+    burst(); chime(); setTimeout(confetti, 900);
+    setTimeout(function () { document.getElementById('lvOk').focus(); }, 60);
+  }
+  function lvClose() {
+    var o = document.getElementById('lvup'); if (!o.classList.contains('show')) return;
+    o.classList.remove('show');
+    var c = document.getElementById('lvchip'); if (c) { c.classList.remove('glow'); void c.offsetWidth; c.classList.add('glow'); }
+    if (pendClear) { pendClear = false; showClear(); }
+  }
+
+  function pctOf(d) { var on = habitsOn(d); return on.length ? countAll(d) / on.length : 0; }
+  function md(d) { var p = parse(d); return (p.getMonth() + 1) + '月' + p.getDate() + '日(' + WD[p.getDay()] + ')'; }
+  function kpi(n, l, cls) { return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><b class="num">' + n + '</b><span>' + l + '</span></div>'; }
+  function pills() { return '<div class="stat-row"><span class="pill fire">' + IC.flame + '<span class="num">' + streak() + '</span> Streak</span><span class="pill ok">' + IC.trophy + '<span class="num">' + passedDays() + '</span> Wins</span></div>'; }
+  // 今日のまとめ:ドーナツ(今日の達成率)と数字のタイル、レベルの進み
+  function dash() {
+    var n = dayNo(), shown = Math.min(Math.max(n, 1), 66), x = totalXp(), lv = level(x), lo = thr(lv), hi = thr(lv + 1), lp = Math.round((x - lo) / (hi - lo) * 100);
+    var all = countAll(today), tot = habitsOn(today).length, p = tot ? all / tot : 0;
+    return '<section class="dash" aria-label="今日のまとめ"><div class="dhead"><div><div class="over">' + md(today) + '</div><div class="dtitle">Day <b class="num">' + shown + '</b>' + (n > 66 ? ' · DONE' : '') + ' / 66</div></div>' +
+      '<span class="lvchip" id="lvchip" aria-label="レベル ' + lv + '">LV <b class="num">' + lv + '</b></span></div>' +
+      '<div class="dtop"><div class="ring" role="img" aria-label="今日の達成率 ' + Math.round(p * 100) + '%">' + ringSvg(p) + '<div class="mid"><b class="num">' + Math.round(p * 100) + '<small>%</small></b><span>Today</span></div></div>' +
+      '<div class="kpis">' + kpi(tot, 'Goal') + kpi(all, 'Done', 'hi') + kpi(tot - all, 'Left') + (passed(today) ? kpi('PASS', 'Core ' + count(today) + '/' + cores().length, 'ok') : kpi(need() - count(today), 'To pass')) + '</div></div>' +
+      '<div class="lvrow"><div class="lbl"><span><b class="num">' + x + '</b> XP</span><span>Next Lv <b class="num">' + (hi - x) + '</b></span></div>' +
+      '<div class="lin" role="progressbar" aria-label="次のレベルまで" aria-valuenow="' + lp + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + lp + '%"></i></div></div>' + pills() + '</section>';
+  }
+
+  // 課題(曜日が1つだけ決まった「課題:」の習慣)。週は月曜はじまり
+  function isKadai(q) { return /^課題/.test(q.name) && q.days && q.days.length === 1; }
+  function monday(d) { return addDays(d, -((parse(d).getDay() + 6) % 7)); }
+  function kDate(q, mon) { return addDays(mon, (q.days[0] + 6) % 7); }
+  function kState(q, mon) {
+    var d = kDate(q, mon), v = state.log[d] && state.log[d].done[q.id];
+    if (diff(d, state.start) < 0 || !onDay(q, d)) return 'pre';
+    return v ? 'ok' : d < today ? 'late' : d === today ? 'now' : 'soon';
+  }
+  var KS = { ok: 'Done', late: 'Missed', now: 'Today', soon: 'Upcoming', pre: '-' };
+  function weekKadai() {
+    var mon = monday(today), ks = state.habits.filter(function (q) { return isKadai(q) && onDay(q, kDate(q, mon)); }); if (!ks.length) return '';
+    ks.sort(function (a, b) { return (a.days[0] + 6) % 7 - (b.days[0] + 6) % 7; });
+    var ok = ks.filter(function (q) { return kState(q, mon) === 'ok'; }).length;
+    var h = '<div class="sec"><h2>This Week&#39;s Tasks</h2><span class="muted">Done <b class="num" style="color:var(--on-sf);font-size:16px">' + ok + ' / ' + ks.length + '</b> ・' + md(mon).replace(/\(.\)/, '') + '〜</span></div><div class="klist">';
+    ks.forEach(function (q) {
+      var d = kDate(q, mon), st = kState(q, mon);
+      h += '<div class="krow ' + st + '"><span class="kd">' + WD[q.days[0]] + '</span><span class="kn">' + esc(q.name.replace(/^課題[::]\s*/, '')) + '<small>' + KS[st] + '</small></span>' +
+        (st === 'pre' ? '' : '<button class="kbtn" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-pressed="' + (st === 'ok') + '" aria-label="' + esc(q.name) + (st === 'ok' ? ' 済みを取り消す' : ' 済みにする') + '">' + (st === 'ok' ? IC.check : '') + '</button>') + '</div>';
+    });
+    return h + '</div><p class="muted note">終えた課題はここで済みにする。やる日を過ぎてからでも付けられる(経験値はやる日に入る)。</p>';
+  }
+  function barCol(v, lab, on, txt) { return '<div class="' + (on ? 'on' : '') + '"><span class="num">' + txt + '</span><i style="height:' + Math.max(3, Math.round(v * 64)) + 'px"></i><span>' + lab + '</span></div>'; }
+  // 日ごと(直近7日の達成率)と週ごと(66日を10週に分けた合格日数)の棒グラフ。横に動かして切り替える
+  function charts() {
+    var a = '', b = '', i, w, k;
+    for (i = 6; i >= 0; i--) { var d = addDays(today, -i), p = diff(d, state.start) >= 0 ? pctOf(d) : 0; a += barCol(p, WD[parse(d).getDay()], i === 0, Math.round(p * 100)); }
+    var cw = Math.min(9, Math.floor((Math.max(dayNo(), 1) - 1) / 7));
+    for (w = 0; w < 10; w++) {
+      var c = 0, len = w === 9 ? 3 : 7;
+      for (k = 0; k < len; k++) { var dd = addDays(state.start, w * 7 + k); if (dd <= today && passed(dd)) c++; }
+      b += barCol(c / 7, w + 1, w === cw, c);
+    }
+    return '<div class="charts" tabindex="0" aria-label="グラフ(横に動かすと週ごと)"><section class="chart"><h3>Daily Rate<span>% · last 7 days</span></h3><div class="mbars">' + a + '</div></section>' +
+      '<section class="chart"><h3>Weekly Wins<span>week 1–10</span></h3><div class="mbars w10">' + b + '</div></section></div>';
+  }
+  // 習慣ごとの直近7日
+  function dots(q) {
+    var s = '';
+    for (var i = 6; i >= 0; i--) {
+      var d = addDays(today, -i), v = (state.log[d] && state.log[d].done[q.id]) || 0, off = !onDay(q, d) || diff(d, state.start) < 0;
+      s += '<i class="' + (off ? 'x' : v === 2 ? 'f' : v === 1 ? 'h' : '') + (i === 0 ? ' t' : '') + '"></i>';
+    }
+    return '<span class="dots" title="直近7日" aria-hidden="true">' + s + '</span>';
+  }
+  // 習慣ごとの達成率(守りは半分。今日まだの物は数えない)
+  function rates() {
+    var n = Math.min(dayNo(), 66), out = [];
+    state.habits.forEach(function (q) {
+      var sc = 0, t = 0;
+      for (var i = 0; i < n; i++) {
+        var d = addDays(state.start, i), v = state.log[d] && state.log[d].done[q.id];
+        if (!onDay(q, d) || (d === today && !v)) continue;
+        t++; sc += v === 2 ? 1 : v === 1 ? 0.5 : 0;
+      }
+      if (t) out.push({ q: q, r: sc / t });
+    });
+    return out.sort(function (a, b) { return b.r - a.r; }).slice(0, 10);
+  }
+
+  function ringSvg(p) {
+    var r = 46, c = 2 * Math.PI * r;
+    return '<svg viewBox="0 0 108 108" aria-hidden="true"><circle class="trk" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10"/><circle class="bar" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - p)) + '"/></svg>';
+  }
+
+  function hero() {
+    var n = dayNo(), shown = Math.min(Math.max(n, 1), 66), x = totalXp(), lv = level(x), lo = thr(lv), hi = thr(lv + 1);
+    var pct = Math.round((x - lo) / (hi - lo) * 100);
+    var label = n > 66 ? 'DONE' : 'Day';
+    return '<section class="hero" aria-label="ステータス"><div class="hero-top"><span class="lvchip" id="lvchip" aria-label="レベル ' + lv + '">LV <b class="num">' + lv + '</b></span>' +
+      '<span class="xpbig"><span class="num">' + x + '</span><small>XP</small></span></div>' +
+      '<div class="hero-mid"><div class="ring">' + ringSvg(passedDays() / 66) + '<div class="mid"><b class="num">' + shown + '</b><span>' + label + ' / 66</span></div></div>' +
+      '<div class="stats"><div>Next Lv <b class="num">' + (hi - x) + '</b> XP</div>' +
+      '<div class="lin" role="progressbar" aria-label="次のレベルまで" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div></div>' +
+      '<div class="stat-row"><span class="pill fire">' + IC.flame + '<span class="num">' + streak() + '</span> Streak</span><span class="pill ok">' + IC.trophy + '<span class="num">' + passedDays() + '</span> Wins</span></div></section>';
+  }
+
+  function viewToday() {
+    var e = state.log[today] || { done: {} };
+    var all = countAll(today), tot = habitsOn(today).length;
+    var h = dash() + charts() + '<div class="sec"><h2>Today&#39;s Quests</h2><span class="muted">メイン <b class="num" style="color:var(--on-sf);font-size:16px">' + count(today) + ' / ' + cores().length + '</b> 合格は' + need() + 'つ</span></div>';
+    GROUPS.forEach(function (g) {
+      var list = habitsOn(today).filter(function (q) { return q.group === g[0]; });
+      if (!list.length) return;
+      var c = countAll(today, list), done = c === list.length;
+      h += '<div class="gh' + (done ? ' wdone' : '') + '"><span>' + g[1] + '</span><span class="num">' + (done ? 'COMPLETE ' : '') + c + ' / ' + list.length + '</span></div>';
+      list.forEach(function (q) {
+        var v = e.done[q.id] || 0, cls = v === 2 ? 'full' : v === 1 ? 'min' : '';
+        if (!q.core) {
+          h += '<div class="q sm d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + (q.note ? '<span class="nt">' + esc(q.note) + '</span>' : '') + '</div><div class="m">' + dots(q) + '</div></div>' +
+            '<div class="acts"><span class="delta xs">+' + XP[q.diff] + '</span><button class="btn tick ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '" aria-label="' + esc(q.name) + ' 済み">' + IC.check + '</button></div></div>';
+          return;
+        }
+        h += '<div class="q d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + (q.note ? '<span class="nt">' + esc(q.note) + '</span>' : '') + '</div><div class="m"><span class="tag">' + DIFF[q.diff] + '</span><span>達成 <b class="delta">+' + XP[q.diff] + '</b></span><span>守り <b class="delta">+' + Math.round(XP[q.diff] / 2) + '</b></span>' + dots(q) + '</div></div>' +
+          '<div class="acts"><button class="btn ' + (v === 1 ? 'chk' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="1" aria-pressed="' + (v === 1) + '">守り</button><button class="btn ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '">' + (v === 2 ? IC.check : '') + '達成</button></div></div>';
+      });
+    });
+    h += weekKadai();
+    h += '<p class="muted note">合格はメイン(守り・達成ボタンのある習慣)で決まる。小さなクエストは経験値と達成感のため。1日抜けても進みは守られ、2日続けて抜けると連続日数だけが戻る。</p>';
+    return h;
+  }
+
+  function viewProgram() {
+    var n = dayNo(), h = hero() + '<div class="sec"><h2>66-Day Journey</h2></div><div class="gridbox"><div class="grid">';
+    for (var i = 0; i < 66; i++) {
+      var d = addDays(state.start, i), cls = 'cell';
+      if (i + 1 > n) cls += ''; else if (passed(d)) cls += ' ok'; else if (d < today) cls += ' miss';
+      if (i + 1 === n) cls += ' now';
+      h += '<div class="' + cls + '" title="' + d + '">' + (i + 1) + '</div>';
+    }
+    h += '</div></div>';
+    if (n > 66) h += '<p class="muted note">66日を完走した。続ける場合は設定から新しいプログラムを始められる。</p>';
+    var rs = rates();
+    if (rs.length) {
+      h += '<div class="sec"><h2>Habit Rates</h2><span class="muted">上位10・守りは半分</span></div><div class="rank">';
+      rs.forEach(function (x, i) { var pc = Math.round(x.r * 100); h += '<div class="rk"><span class="n num">' + (i + 1) + '</span><span class="nm">' + esc(x.q.name) + '</span><span class="p num">' + pc + '%</span><div class="lin" role="progressbar" aria-label="' + esc(x.q.name) + 'の達成率" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div></div>'; });
+      h += '</div>';
+    }
+    var pd = passedDays();
+    h += '<div class="sec"><h2>Motivation</h2><span class="muted">合格日数で開く</span></div><div class="cards">';
+    CARDS.forEach(function (c) {
+      var on = pd >= c[0];
+      h += '<div class="mcard ' + (on ? 'on' : 'off') + '"><div><div class="k">' + esc(c[1]) + '</div>' + (on ? '<p>' + esc(c[2]) + '</p>' : '<p>合格 ' + c[0] + ' 日で開く</p>') + '</div><div class="muted num">' + c[0] + '日</div></div>';
+    });
+    return h + '</div>';
+  }
+
+  function viewJournal() {
+    var d = sel || today, e = state.log[d] || { note: '', mood: 0 }, h = '<div class="sec"><h2>Journal</h2></div>';
+    h += '<label class="muted" for="jd">日付</label><input type="date" id="jd" value="' + d + '" max="' + today + '">';
+    h += '<div class="moods" role="group" aria-label="気分">';
+    ['1 つらい', '2', '3', '4', '5 最高'].forEach(function (t, i) { h += '<button data-a="mood" data-v="' + (i + 1) + '" class="' + (e.mood === i + 1 ? 'on' : '') + '">' + t + '</button>'; });
+    h += '</div><label class="muted" for="jn">今日のこと(友人・外出・気づき)</label><textarea id="jn">' + esc(e.note || '') + '</textarea>';
+    h += '<div class="sec"><h2>Last 7 Days</h2><span class="muted">その日のXP</span></div><div class="bars">';
+    var xs = [], mx = 1;
+    for (var i = 6; i >= 0; i--) { var dd = addDays(today, -i), x = xpOf(dd); xs.push([dd, x]); if (x > mx) mx = x; }
+    xs.forEach(function (p) { h += '<div class="' + (p[0] === today ? 'today' : '') + '"><span class="num">' + p[1] + '</span><i style="height:' + Math.round(p[1] / mx * 80) + 'px"></i><span>' + parse(p[0]).getDate() + '日</span></div>'; });
+    return h + '</div>';
+  }
+
+  function viewSettings() {
+    var h = '<div class="sec"><h2>Habits</h2></div>';
+    state.habits.forEach(function (q, i) {
+      h += '<div class="row"><input type="text" data-a="hname" data-i="' + i + '" value="' + esc(q.name) + '" aria-label="習慣の名前">' +
+        '<button class="btn" data-a="hdel" data-i="' + i + '" aria-label="削除">×</button>' +
+        '<div class="row2"><select data-a="hgroup" data-i="' + i + '" aria-label="時間帯">' + GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (q.group === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select>' +
+        '<select data-a="hcore" data-i="' + i + '" aria-label="種類"><option value="1"' + (q.core ? ' selected' : '') + '>メイン</option><option value="0"' + (q.core ? '' : ' selected') + '>小さな</option></select>' +
+        '<select data-a="hdiff" data-i="' + i + '" aria-label="難易度">' + [1, 2, 3].map(function (k) { return '<option value="' + k + '"' + (q.diff === k ? ' selected' : '') + '>' + DIFF[k] + '</option>'; }).join('') + '</select>' +
+        '<select data-a="hday" data-i="' + i + '" aria-label="やる曜日"><option value=""' + (q.days && q.days.length ? '' : ' selected') + '>毎日</option>' + (q.days && q.days.length > 1 ? '<option value="' + q.days.join(',') + '" selected>' + q.days.map(function (k) { return WD[k]; }).join('・') + '</option>' : '') + WD.map(function (w, k) { return '<option value="' + k + '"' + (q.days && q.days.length === 1 && q.days[0] === k ? ' selected' : '') + '>' + w + 'だけ</option>'; }).join('') + '</select></div></div>';
+    });
+    h += '<button class="btn go" data-a="hadd">習慣を追加</button><p class="muted">メインは守り・達成の2段階で、合格の判定に入る。小さなは1回押すだけで、経験値だけ入る。</p>';
+    h += '<div class="sec"><h2>Effects</h2></div><button class="swrow" data-a="sfx" aria-pressed="' + sfxOn() + '"><span>レベルアップの効果音とふるえ</span><span class="sw" aria-hidden="true"></span></button><button class="btn" data-a="lvtest">レベルアップの演出を試す</button>';
+    h += '<div class="sec"><h2>Program</h2></div><label class="muted" for="st">開始日</label><input type="date" id="st" value="' + esc(state.start) + '" max="' + today + '">';
+    h += '<p class="muted">合格の目安: 習慣の6割(いま' + need() + 'つ)。</p><button class="btn" data-a="reset">新しい66日を始める(記録は消える)</button>';
+    h += '<div class="sec"><h2>Data</h2></div><p class="muted">記録はこの端末の中にだけある。別の場所へ移すときは、書き出した文字をコピーし、移す先の同じ欄に貼って読み込む。</p>' +
+      '<button class="btn" data-a="dexport">データを書き出す</button>' +
+      '<label class="muted" for="dataBox">書き出した文字/読み込む文字</label><textarea id="dataBox" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
+      '<button class="btn" data-a="dimport">データを読み込む</button><p class="muted">読み込むと、今の記録はそのデータに置き換わる。</p>';
+    return h;
+  }
+
+  // 見える化:月ごとの「習慣×日」トラッカー、達成率と気分の推移、課題の提出状況
+  function viewViz() {
+    var b0 = parse(today); b0.setDate(1); b0.setMonth(b0.getMonth() + vm);
+    var Y = b0.getFullYear(), M = b0.getMonth(), N = new Date(Y, M + 1, 0).getDate(), days = [], i;
+    for (i = 1; i <= N; i++) days.push(ymd(new Date(Y, M, i)));
+    function live(d) { return d <= today && diff(d, state.start) >= 0; }
+    var habits = state.habits.filter(function (q) { return !isKadai(q) && days.some(function (d) { return onDay(q, d); }); });
+    var goalAll = 0, sched = 0, got = 0, pass = 0, lived = 0;
+    var rows = habits.map(function (q) {
+      var g = 0, a = 0, t = 0, sc = 0;
+      days.forEach(function (d) {
+        if (!onDay(q, d) || diff(d, state.start) < 0) return;
+        g++; if (!live(d)) return;
+        var v = state.log[d] && state.log[d].done[q.id];
+        if (v) a++;
+        if (d === today && !v) return;
+        t++; sc += v === 2 ? 1 : v === 1 ? 0.5 : 0;
+      });
+      goalAll += g; sched += t; got += sc;
+      return { q: q, g: g, a: a, r: t ? sc / t : null };
+    });
+    days.forEach(function (d) { if (live(d)) { lived++; if (passed(d)) pass++; } });
+    var pct = sched ? Math.round(got / sched * 100) : 0, doneN = rows.reduce(function (s, r) { return s + r.a; }, 0);
+    var h = '<div class="viz"><div class="mnav"><button class="btn" data-a="vm" data-v="-1" aria-label="前の月">‹</button><h2>' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][M] + ' ' + Y + '</h2><button class="btn" data-a="vm" data-v="1" aria-label="次の月"' + (vm >= 0 ? ' disabled' : '') + '>›</button></div>';
+    h += '<div class="vtiles"><div class="vtile"><b class="num">' + pct + '%</b><span>Monthly Rate</span></div><div class="vtile"><b class="num">' + doneN + '</b><span>Check-ins</span></div><div class="vtile"><b class="num">' + pass + '<small style="font-size:14px;color:var(--on-sfv)">/' + lived + '</small></b><span>Pass Days</span></div></div>';
+    h += '<div class="vprog"><div class="h"><span>Monthly Progress</span><span class="num"><b>' + doneN + '</b> / ' + goalAll + '</span></div><div class="lin" role="progressbar" aria-label="月の目標までの進み" aria-valuenow="' + (goalAll ? Math.round(doneN / goalAll * 100) : 0) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (goalAll ? Math.min(100, doneN / goalAll * 100) : 0) + '%"></i></div></div>';
+    // トラッカー(表)
+    h += '<div class="sec"><h2>Habit Tracker</h2><span class="muted">green = done · light = min</span></div><div class="trk" tabindex="0" aria-label="習慣ごとの毎日の記録(横に動かせる)"><table><thead><tr><th class="nm">Habit</th>';
+    days.forEach(function (d) { var w = parse(d).getDay(); h += '<th class="' + (d === today ? 'td' : w === 0 || w === 6 ? 'we' : '') + '">' + parse(d).getDate() + '<br>' + WD[w] + '</th>'; });
+    h += '<th class="pc">%</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><td class="nm" title="' + esc(r.q.name) + '">' + esc(r.q.name) + '</td>';
+      days.forEach(function (d) {
+        var v = state.log[d] && state.log[d].done[r.q.id], cls;
+        if (!onDay(r.q, d) || diff(d, state.start) < 0) cls = 'x'; else if (d > today) cls = 'fu'; else cls = v === 2 ? 'f' : v === 1 ? 'h' : '';
+        h += '<td' + (d === today ? ' class="td"' : '') + '><span class="c ' + cls + '"></span></td>';
+      });
+      h += '<td class="pc num">' + (r.r === null ? '-' : Math.round(r.r * 100)) + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td class="nm">Daily %</td>';
+    days.forEach(function (d) { var p = live(d) ? pctOf(d) : 0; h += '<td' + (d === today ? ' class="td"' : '') + ' title="' + Math.round(p * 100) + '%"><i style="height:' + Math.max(live(d) ? 2 : 0, Math.round(p * 44)) + 'px;opacity:' + (0.35 + p * 0.65) + '"></i></td>'; });
+    h += '<td class="pc num">' + pct + '</td></tr></tfoot></table></div>';
+    // 推移(面グラフ+気分の線)
+    var W = 340, H = 130, L = 24, R = 6, T = 8, B = 20, cw = (W - L - R) / Math.max(1, N - 1), pts = [], md = [], last = -1;
+    days.forEach(function (d, k) {
+      if (!live(d)) return; last = k;
+      var x = L + k * cw; pts.push([x, T + (1 - pctOf(d)) * (H - T - B)]);
+      var mo = state.log[d] && state.log[d].mood; if (mo) md.push([x, T + (1 - (mo - 1) / 4) * (H - T - B)]);
+    });
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="日ごとの達成率と気分の推移"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g)" stop-opacity=".45"/><stop offset="1" stop-color="var(--g)" stop-opacity="0"/></linearGradient></defs>';
+    [0, 50, 100].forEach(function (v) { var y = T + (1 - v / 100) * (H - T - B); svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="var(--olv)" stroke-dasharray="2 3"/><text x="' + (L - 4) + '" y="' + (y + 3) + '" font-size="9" text-anchor="end" fill="var(--on-sfv)">' + v + '</text>'; });
+    [1, 8, 15, 22, 29].forEach(function (dn) { if (dn <= N) svg += '<text x="' + (L + (dn - 1) * cw) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="var(--on-sfv)">' + dn + '</text>'; });
+    if (pts.length) {
+      var line = pts.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+      svg += '<path d="' + line + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - B) + ' L' + pts[0][0].toFixed(1) + ' ' + (H - B) + 'Z" fill="url(#vg)"/><path d="' + line + '" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      var lp = pts[pts.length - 1]; svg += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="4" fill="var(--g)" stroke="var(--sc-low)" stroke-width="2"/>';
+    }
+    if (md.length) svg += '<path d="' + md.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="var(--mid)" stroke-width="1.8" stroke-dasharray="4 3"/>' + md.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="var(--mid)"/>'; }).join('');
+    svg += '</svg>';
+    h += '<div class="sec"><h2>Rate &amp; Mood</h2><span class="muted">mood from Journal</span></div><div class="vchart"><div class="lg"><span><i style="background:var(--g)"></i>Rate %</span><span><i style="background:var(--mid)"></i>Mood 1–5</span></div>' + svg + '</div>';
+    // 課題の提出状況(週ごと)
+    var ks = state.habits.filter(isKadai), mons = [], m0 = monday(days[0]);
+    for (var mo = m0; mo <= days[N - 1]; mo = addDays(mo, 7)) mons.push(mo);
+    ks = ks.filter(function (q) { return mons.some(function (mo) { return onDay(q, kDate(q, mo)); }); });
+    if (ks.length) {
+      ks.sort(function (a, b) { return (a.days[0] + 6) % 7 - (b.days[0] + 6) % 7; });
+      var kok = 0, kdue = 0;
+      h += '<div class="sec"><h2>Task Status</h2><span class="muted">by week · ✓ done ✕ missed</span></div><div class="trk"><table class="kt"><thead><tr><th class="nm">Task</th>';
+      mons.forEach(function (mo) { h += '<th class="' + (mo === monday(today) ? 'td' : '') + '">' + (parse(mo).getMonth() + 1) + '/' + parse(mo).getDate() + '<br>週</th>'; });
+      h += '</tr></thead><tbody>';
+      ks.forEach(function (q) {
+        h += '<tr><td class="nm" title="' + esc(q.name) + '">' + WD[q.days[0]] + ' ' + esc(q.name.replace(/^課題[::]\s*/, '')) + '</td>';
+        mons.forEach(function (mo) {
+          var st = kState(q, mo), d = kDate(q, mo);
+          if (st === 'ok') kok++; if (st === 'ok' || st === 'late') kdue++;
+          h += '<td' + (mo === monday(today) ? ' class="td"' : '') + '>' + (st === 'pre' ? '<span class="c x"></span>' : st === 'ok' ? '<button class="c f kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' 済み(押すと取り消す)"></button>' : st === 'late' ? '<button class="c ng kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' 未完了(押すと済みにする)">✕</button>' : '<button class="c fu kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' これから(押すと済みにする)"></button>') + '</td>';
+        });
+        h += '</tr>';
+      });
+      h += '</tbody></table></div><p class="muted note">期限が来た課題 ' + kdue + ' 件のうち、済み ' + kok + ' 件。マスを押すと済み/取り消しを切り替えられる。</p>';
+    }
+    return h + '<p class="muted note">月の達成率は、今日までにやる予定だった習慣のうち、できた割合(守りは半分)。今日まだの習慣は数えない。</p></div>';
+  }
+  // 1週間の時間割(授業・課題・英語・バイト)。12/14 からの形。課題は済みにすると薄くなる
+  var WEEK = {
+    1: [[6.5, 7, '起床 6:30', 'tl'], [9, 11, '課題:物理数学演習', 'tk', 'j1'], [13, 15, '課題:AI実践基礎', 'tk', 'j1'], [15, 17, '課題:海洋工学(動画も)', 'tk', 'j1'], [23.5, 24, '就寝 0:00', 'tl']],
+    2: [[6.5, 7, '起床 6:30', 'tl'], [8.83, 10.33, '量子力学演習(1限)', 'tc'], [10.5, 12, '電磁気学Ⅰ(2限)', 'tc'], [13, 14.5, '応用英語1(3限)', 'tc'], [14.5, 17, '課題:電磁気学Ⅰ+応用英語', 'tk', 'j2'], [23.5, 24, '就寝 0:00', 'tl']],
+    3: [[6.5, 7, '起床 6:30', 'tl'], [13, 17.75, '物理工学実験(3〜5限)', 'tc'], [23.5, 24, '就寝 0:00', 'tl']],
+    4: [[6.5, 7, '起床 6:30', 'tl'], [9, 12, '課題:実験レポート', 'tk', 'j4'], [13, 16, '課題:量子力学Ⅱ', 'tk', 'j5'], [23.5, 24, '就寝 0:00', 'tl']],
+    5: [[6.5, 7, '起床 6:30', 'tl'], [13, 14.5, '確率統計(3限)', 'tc'], [14.67, 16.17, '力学演習(4限)', 'tc'], [23.5, 24, '就寝 0:00', 'tl']],
+    6: [[6.5, 7, '起床 6:30', 'tl'], [9, 13, '課題:力学演習+確率統計', 'tk', 'j7'], [23.5, 24, '就寝 0:00', 'tl']],
+    0: [[6.5, 7, '起床 6:30', 'tl'], [10, 12, '課題:やり残しだけ', 'tk', 'j8'], [23.5, 24, '就寝 0:00', 'tl']]
+  };
+  function hm(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+  function viewWeek() {
+    var H0 = 6, H1 = 24, mon = monday(today), h = '<div class="sec"><h2>Weekly Plan</h2><span class="muted">' + md(mon).replace(/\(.\)/, '') + '〜</span></div>';
+    h += '<div class="wleg"><span><i style="background:var(--mid-c)"></i>授業</span><span><i style="background:var(--hard-c)"></i>課題</span><span><i style="background:var(--sc-highest)"></i>起床・就寝</span></div>';
+    h += '<div class="wk" tabindex="0" aria-label="1週間の時間割(横に動かせる)"><div class="wkg" style="--hrs:' + (H1 - H0) + '"><div></div>';
+    var ds = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return addDays(mon, k); });
+    ds.forEach(function (d) { var w = parse(d).getDay(); h += '<div class="wkh' + (d === today ? ' td' : '') + '">' + WD[w] + '<small>' + (parse(d).getMonth() + 1) + '/' + parse(d).getDate() + ([1, 4].indexOf(w) >= 0 ? ' 家' : '') + '</small></div>'; });
+    h += '<div class="wkt">';
+    for (var t = H0 + 1; t < H1; t++) h += '<span style="top:' + (t - H0) * 36 + 'px">' + t + '</span>';
+    h += '</div>';
+    ds.forEach(function (d) {
+      var w = parse(d).getDay(), lg = state.log[d];
+      h += '<div class="wkc' + (d === today ? ' td' : '') + '">';
+      (WEEK[w] || []).forEach(function (b) {
+        var q = b[4] && state.habits.filter(function (x) { return x.id === b[4]; })[0];
+        if (b[4] && (!q || (q.to && d > q.to))) return;
+        var done = b[4] && lg && lg.done[b[4]];
+        h += '<div class="wb ' + b[3] + (done ? ' wdone' : '') + '" style="top:' + (b[0] - H0) * 36 + 'px;height:' + Math.max(16, (b[1] - b[0]) * 36 - 2) + 'px" title="' + hm(b[0]) + '〜' + hm(b[1]) + ' ' + esc(b[2]) + '">' + esc(b[2]) + ((b[1] - b[0]) >= 1 ? '<b>' + hm(b[0]) + '〜' + hm(b[1]) + '</b>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</div></div><p class="muted note">月・木は出席不要の日なので、家で課題。課題を Today で済みにすると、ここでも薄くなる。</p>';
+    return '<div class="view">' + h + '</div>';
+  }
+  var VIEWS = { today: viewToday, week: viewWeek, viz: viewViz, program: viewProgram, journal: viewJournal, settings: viewSettings };
+  var NAMES = { today: 'Today', week: 'Week', viz: 'Stats', program: 'Journey', journal: 'Journal', settings: 'Settings' };
+
+  function render() {
+    var active = document.activeElement, keep = active && active.id;
+    document.getElementById('app').innerHTML = VIEWS[tab]();
+    var tabsTop = document.getElementById('tabsTop');
+    document.getElementById('tabs').innerHTML = Object.keys(NAMES).map(function (k) { return '<button data-a="tab" data-v="' + k + '" class="' + (k === tab ? 'on' : '') + '"' + (k === tab ? ' aria-current="page"' : '') + '><span class="ind">' + IC[TABIC[k]] + '</span><span>' + NAMES[k] + '</span></button>'; }).join('');
+    if (tabsTop) tabsTop.innerHTML = document.getElementById('tabs').innerHTML;
+    if (keep) { var el = document.getElementById(keep); if (el && el.focus) el.focus(); }
+  }
+
+  // 下のタブ:下へ動かすと隠れ、上へ動かすと出る。枠が伸びる環境(スマホの claude.ai)では、見えている範囲の下端に置く
+  var TB = document.querySelector('.tabs'), floatMode = false, lastY = null;
+  function showTabs() { TB.classList.remove('hide'); }
+  function toTop() { try { document.querySelector('.appbar').scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); } }
+  function moved(y, atEnd) {
+    if (lastY !== null) { var dy = y - lastY; if (y < 24 || atEnd || dy < -4) showTabs(); else if (dy > 6) TB.classList.add('hide'); }
+    lastY = y;
+  }
+  function checkMode() {
+    var sh = (window.screen && screen.height) || 900;
+    floatMode = window.innerHeight > sh + 80;
+    TB.classList.toggle('float', floatMode);
+    if (!floatMode) TB.style.top = '';
+  }
+  window.addEventListener('scroll', function () {
+    if (floatMode) return;
+    moved(window.scrollY, window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4);
+  }, { passive: true });
+  window.addEventListener('resize', checkMode);
+  checkMode();
+  // 見えている範囲を知るため、ページを高さ40pxの見えない帯に分け、帯ごとに画面に入っているかを調べる
+  if ('IntersectionObserver' in window) {
+    var BAND = 40, vis = {}, io = null, zone = document.createElement('div'), builtH = 0, th = [0, .25, .5, .75, 1];
+    zone.setAttribute('aria-hidden', 'true');
+    zone.style.cssText = 'position:absolute;left:0;top:0;width:1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(zone);
+    function place() {
+      var top = Infinity, bot = -Infinity, docH = document.documentElement.scrollHeight;
+      for (var k in vis) { if (vis[k][0] < top) top = vis[k][0]; if (vis[k][1] > bot) bot = vis[k][1]; }
+      if (!floatMode || bot === -Infinity) return;
+      TB.style.top = Math.max(0, Math.min(docH, bot) - TB.offsetHeight) + 'px';
+      showTabs();
+    }
+    function build() {
+      checkMode();
+      var h = document.documentElement.scrollHeight;
+      if (!floatMode || Math.abs(h - builtH) < BAND) return;
+      builtH = h; vis = {};
+      if (io) io.disconnect();
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var i = e.target.dataset.i; if (e.isIntersecting) vis[i] = [e.intersectionRect.top, e.intersectionRect.bottom]; else delete vis[i]; });
+        place();
+      }, { threshold: th });
+      zone.innerHTML = ''; zone.style.height = h + 'px';
+      for (var y = 0, n = 0; y < h; y += BAND, n++) {
+        var d = document.createElement('div'); d.dataset.i = n;
+        d.style.cssText = 'position:absolute;left:0;width:1px;top:' + y + 'px;height:' + BAND + 'px';
+        zone.appendChild(d); io.observe(d);
+      }
+    }
+    build();
+    if ('ResizeObserver' in window) new ResizeObserver(build).observe(document.getElementById('app'));
+    window.addEventListener('resize', build);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-a]'); if (!b) return;
+    var a = b.dataset.a;
+    if (a === 'tab') { tab = b.dataset.v; render(); toTop(); showTabs(); }
+    else if (a === 'vm') { vm = Math.min(0, vm + +b.dataset.v); render(); }
+    else if (a === 'kdone') { var ke = entry(b.dataset.d), was = ke.done[b.dataset.id]; if (was) delete ke.done[b.dataset.id]; else ke.done[b.dataset.id] = 2; save(); render(); toast(was ? '済みを取り消した' : '課題を済みにした'); }
+    else if (a === 'mark') mark(b.dataset.id, +b.dataset.v);
+    else if (a === 'sfx') { try { localStorage.setItem(SFX, sfxOn() ? '0' : '1'); } catch (e) {} render(); }
+    else if (a === 'lvtest') { var L = level(totalXp()); lvUp(L, L + 1, false, '(お試し。実際のレベルは変わらない)'); }
+    else if (a === 'mood') { var e = entry(sel || today); e.mood = e.mood === +b.dataset.v ? 0 : +b.dataset.v; save(); render(); }
+    else if (a === 'hdel') { if (state.habits.length > 1) { state.habits.splice(+b.dataset.i, 1); save(); render(); } }
+    else if (a === 'hadd') { state.habits.push({ id: 'h' + Date.now(), name: '新しい習慣', diff: 1, group: 'day', core: false }); save(); render(); }
+    else if (a === 'dexport') {
+      var box = document.getElementById('dataBox'), txt = JSON.stringify(state);
+      box.value = txt; box.focus(); box.select();
+      var ok = function () { toast('書き出してコピーした'); }, ng = function () { try { document.execCommand('copy'); ok(); } catch (e) { toast('欄の文字を全部選んでコピーしてください'); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ng); else ng();
+    }
+    else if (a === 'dimport') {
+      var raw = (document.getElementById('dataBox').value || '').trim(), got = null;
+      try { got = JSON.parse(raw); } catch (e) {}
+      if (!got || !got.habits || !got.log || !got.start) { toast('読み込めない文字です。書き出した文字を全部貼ってください'); return; }
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'もう一度押すと、今の記録をこのデータに置き換える'; return; }
+      state = migrate(got); state.updatedAt = Date.now(); save(); render(); toTop();
+      toast(Object.keys(state.log).length + '日分の記録を読み込んだ');
+    }
+    else if (a === 'reset') { if (b.dataset.sure) { var h = state.habits; state = fresh(); state.habits = h; save(); render(); } else { b.dataset.sure = '1'; b.textContent = 'もう一度押すと記録を消して始める'; } }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.id === 'jn') { entry(sel || today).note = t.value; save(); }
+    else if (t.dataset.a === 'hname') { state.habits[+t.dataset.i].name = t.value; save(); }
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.dataset.a === 'hdiff') { state.habits[+t.dataset.i].diff = +t.value; save(); render(); }
+    else if (t.dataset.a === 'hgroup') { state.habits[+t.dataset.i].group = t.value; save(); render(); }
+    else if (t.dataset.a === 'hday') { var hq = state.habits[+t.dataset.i]; if (t.value === '') delete hq.days; else hq.days = t.value.split(',').map(Number); save(); render(); }
+    else if (t.dataset.a === 'hcore') { state.habits[+t.dataset.i].core = t.value === '1'; save(); render(); }
+    else if (t.id === 'st' && t.value) { if (t.value > today) { toast('開始日は今日以前にしてください'); } else { state.start = t.value; save(); } render(); }
+    else if (t.id === 'jd' && t.value) { if (t.value > today) { toast('未来の日付は選べません'); } else { sel = t.value; } render(); }
+  });
+  document.getElementById('lvOk').addEventListener('click', lvClose);
+  document.getElementById('lvup').addEventListener('click', function (ev) { if (ev.target === this) lvClose(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lvClose(); });
+  document.getElementById('clearOk').addEventListener('click', function () { document.getElementById('clear').classList.remove('show'); });
+
+  var hadLocal = !!loadLocal();
+  state = migrate(loadLocal()) || migrate(fresh());
+  render();
+
+  // データベースがあれば、そちらを正とする(別の端末でも続きから)
+  function connect() {
+    if (!window.claude || !window.claude.use) return;
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      var db = r[0], user = r[1]; if (!db || !user) return;
+      var ref;
+      return Promise.resolve(user.id()).then(function (id) {
+        if (!id) return null;
+        uid = id; ref = db.doc('data/users/' + id + '/life');
+        return ref.get();
+      }).then(function (snap) {
+        if (!ref) return;
+        var data = snap && (typeof snap.data === 'function' ? snap.data() : snap.data);
+        var exists = snap && (typeof snap.exists === 'function' ? snap.exists() : snap.exists);
+        // 読み込みが終わるまで dbRef を渡さない(空の状態で上書きしないため)
+        dbRef = ref;
+        if (exists && data && data.habits) {
+          // 届いたデータは書き換え禁止(凍結)なので、複製してから移行する
+          var remote = migrate(JSON.parse(JSON.stringify(data)));
+          // この端末に記録が無かった(公開し直し・別の端末)ときは、必ずデータベースを正とする
+          if (!hadLocal || (remote.updatedAt || 0) >= (state.updatedAt || 0)) {
+            if (!hadLocal && state.log[today]) { var mine = state.log[today].done, e = remote.log[today] || (remote.log[today] = { done: {}, note: '', mood: 0 }); Object.keys(mine).forEach(function (k) { if (!e.done[k]) e.done[k] = mine[k]; }); }
+            state = remote; save(!hadLocal ? false : true); render();
+          } else save(true);
+        } else save(true);
+      });
+    }).catch(function () { dbRef = null; });
+  }
+  connect();
+})();
+</script>
+</body>
+</html>
