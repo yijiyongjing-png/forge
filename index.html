@@ -994,8 +994,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
             '<div class="acts"><span class="delta xs">+' + XP[q.diff] + '</span><button class="btn tick ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '" aria-label="' + esc(q.name) + ' done">' + IC.check + '</button></div></div>';
           return;
         }
-        h += '<div class="q ' + tpOf(q) + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + '</div><div class="m"><span>Done <b class="delta">+' + XP[q.diff] + '</b></span><span>Min <b class="delta">+' + Math.round(XP[q.diff] / 2) + '</b></span>' + dots(q) + '</div></div>' +
-          '<div class="acts"><button class="btn ' + (v === 1 ? 'chk' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="1" aria-pressed="' + (v === 1) + '">Min</button><button class="btn ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '">' + (v === 2 ? IC.check : '') + 'Done</button></div></div>';
+        h += '<div class="q ' + tpOf(q) + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + '</div><div class="m">' + dots(q) + '</div></div>' +
+          '<div class="acts"><span class="delta xs">+' + XP[q.diff] + '</span><button class="btn ' + (v === 1 ? 'chk' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="1" aria-pressed="' + (v === 1) + '">Min</button><button class="btn ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '">' + (v === 2 ? IC.check : '') + 'Done</button></div></div>';
       });
     });
     h += weekKadai();
