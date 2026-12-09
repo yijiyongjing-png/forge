@@ -242,6 +242,8 @@ label.muted { display: block; margin: 8px 4px 6px; font-weight: 500; }
 .rk .nm { font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rk .p { text-align: right; font-weight: 500; font-size: 14px; }
 .rk .lin { grid-column: 2 / 4; height: 6px; background: var(--sc-highest); }
+.rank.cat .rk { grid-template-columns: minmax(0,1fr) 52px; padding: 12px 0; }
+.rank.cat .rk .lin { grid-column: 1 / 3; }
 /* スイッチ */
 .swrow { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border: 0; border-radius: var(--r-md); background: var(--sc-low); text-align: left; font-size: 16px; color: var(--on-sf); margin-bottom: 8px; }
 .sw { flex: none; position: relative; width: 52px; height: 32px; border-radius: var(--r-full); border: 2px solid var(--ol); background: var(--sc-highest); transition: background-color .2s; }
@@ -500,7 +502,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     { id: 'm1', name: 'TOEIC 模試を1回(2時間・本番と同じ時間配分で)', diff: 3, group: 'day', core: false, days: [0], from: '2027-02-14', to: '2027-02-28' },
     { id: 'x1', name: '英語 +1時間(月・木は家にいる日。長文か模試の続き)', diff: 2, group: 'day', core: false, days: [1, 4], from: '2026-12-17', to: '2027-01-24' },
     { id: 't2', name: '英語を声に出す 10分(シャドーイング・独り言英語)', diff: 1, group: 'day', core: false },
-    { id: 'k1', name: '課題:電磁気学→応用英語(9:00〜12:00)', diff: 3, group: 'day', core: false, days: [1], to: '2026-12-13' },
+    { id: 'k1', name: '課題:電磁気学', diff: 3, group: 'day', core: false, days: [1], to: '2026-12-13' },
+    { id: 'k9', name: '課題:応用英語', diff: 3, group: 'day', core: false, days: [1], to: '2026-12-13' },
     { id: 'k2', name: '課題:実験(帰宅後 16:00〜19:00)', diff: 3, group: 'day', core: false, days: [2], to: '2026-12-13' },
     { id: 'k3', name: '課題:量子力学Ⅱ(8:00〜11:30・出発前)', diff: 3, group: 'day', core: false, days: [3], to: '2026-12-13' },
     { id: 'k4', name: '課題:力学演習(9:00〜12:00)', diff: 3, group: 'day', core: false, days: [4], to: '2026-12-13' },
@@ -509,13 +512,16 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     { id: 'k7', name: '課題:物理数学演習(9:00〜12:00・バイト前)', diff: 3, group: 'day', core: false, days: [6], to: '2026-12-13' },
     { id: 'k8', name: '課題:確率統計+やり残し(予備日)', diff: 3, group: 'day', core: false, days: [0], to: '2026-12-13' },
     { id: 'j1', name: '課題:物理数学演習→AI実践基礎→海洋工学(月・家で。9:00〜17:00)', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
-    { id: 'j2', name: '課題:電磁気学Ⅰ+応用英語(火 14:30〜・授業のあと)', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j2', name: '課題:電磁気学Ⅰ', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j9', name: '課題:応用英語', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j4', name: '課題:実験(木・家で。9:00〜12:00)', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j5', name: '課題:量子力学Ⅱ(木・家で。13:00〜16:00)', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j7', name: '課題:力学演習+確率統計(土 9:00〜13:00・バイト前)', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j8', name: '課題:やり残しだけ(日・予備日。無ければ休み)', diff: 3, group: 'day', core: false, days: [0], from: '2026-12-14', to: '2027-02-07' },
     { id: 's5', name: '読書 15分(通学中でOK)', diff: 2, group: 'day', core: true },
     { id: 'h4', name: 'リール動画 1時間以内', diff: 2, group: 'day', core: true },
+    { id: 'nj', name: 'No junk food', diff: 2, group: 'day', core: false },
+    { id: 'wt', name: 'Drink 2L water', diff: 1, group: 'day', core: false },
     { id: 's13', name: '遅番の帰りはスマホを見ずに風呂へ', diff: 1, group: 'pm', core: false, days: [6] },
     { id: 's6', name: 'お風呂に入る', diff: 1, group: 'pm', core: true },
     { id: 's7', name: 'スキンケア', diff: 1, group: 'pm', core: false },
@@ -660,6 +666,21 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       }
       s.ver = 13;
     }
+    if (s.ver < 14) {
+      // 12/9:課題の電磁気と応用英語を別々に記録する。No junk food と Drink 2L water を足す
+      s.habits.forEach(function (h) {
+        if (h.id === 'k1' && /^課題[::]電磁気学→応用英語/.test(h.name)) { h.name = '課題:電磁気学'; h.note = ''; }
+        if (h.id === 'j2' && /^課題[::]電磁気学Ⅰ[++]応用英語/.test(h.name)) { h.name = '課題:電磁気学Ⅰ'; h.note = ''; }
+      });
+      [['k9', 'k1'], ['j9', 'j2'], ['nj', 'h4'], ['wt', 'nj']].forEach(function (p) {
+        if (s.habits.some(function (h) { return h.id === p[0]; })) return;
+        var at14 = s.habits.map(function (h) { return h.id; }).indexOf(p[1]);
+        s.habits.splice(at14 < 0 ? s.habits.length : at14 + 1, 0, Object.assign({}, DEFAULT_HABITS.filter(function (x) { return x.id === p[0]; })[0]));
+      });
+      // これまで1つだった k1 の記録は、応用英語(k9)にも写す
+      Object.keys(s.log || {}).forEach(function (d) { var e = s.log[d]; if (e && e.done && e.done.k1 && !e.done.k9) e.done.k9 = e.done.k1; });
+      s.ver = 14;
+    }
     s.habits.forEach(splitNote);
     enPhase(s);
     s.habits.forEach(function (h) { if (!GNAME[h.group]) h.group = 'day'; if (typeof h.core !== 'boolean') h.core = true; });
@@ -695,7 +716,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   setInterval(rollDay, 60000);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function fresh() { return { ver: 13, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
+  function fresh() { return { ver: 14, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
   function entry(d) { if (!state.log[d]) state.log[d] = { done: {}, note: '', mood: 0 }; return state.log[d]; }
   // 合格はメインの習慣で判定する。小さなクエストは経験値と達成感のため
   function cores(d) { var on = habitsOn(d || today), c = on.filter(function (h) { return h.core; }); return c.length ? c : on; }
@@ -841,6 +862,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
   // 課題(曜日が1つだけ決まった「課題:」の習慣)。週は月曜はじまり
   function isKadai(q) { return /^課題/.test(q.name) && q.days && q.days.length === 1; }
+  // 課題表の行(科目ごと)。先頭の id が 12/14 からの形
+  var KROWS = [['物理数学・AI・海洋', ['j1', 'k7', 'k5', 'k6']], ['電磁気学Ⅰ', ['j2', 'k1']], ['応用英語', ['j9', 'k9']], ['実験', ['j4', 'k2']], ['量子力学Ⅱ', ['j5', 'k3']], ['力学・確率統計', ['j7', 'k4', 'k8']]];
   function monday(d) { return addDays(d, -((parse(d).getDay() + 6) % 7)); }
   function kDate(q, mon) { return addDays(mon, (q.days[0] + 6) % 7); }
   function kState(q, mon) {
@@ -894,9 +917,34 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
         if (!onDay(q, d) || (d === today && !v)) continue;
         t++; sc += v === 2 ? 1 : v === 1 ? 0.5 : 0;
       }
-      if (t) out.push({ q: q, r: sc / t });
+      if (t && !isKadai(q)) out.push({ q: q, r: sc / t });
     });
     return out.sort(function (a, b) { return b.r - a.r; }).slice(0, 10);
+  }
+  // ジャンル(勉強・運動・セルフケア)。設定で変えた物は q.cat を使う
+  var CATS = [['study', 'Study'], ['move', 'Exercise'], ['self', 'Self-care']];
+  var CAT = { e1: 'study', h3: 'study', m1: 'study', x1: 'study', t2: 'study', s5: 'study', h2: 'move', s8: 'move' };
+  function catOf(q) { return q.cat || CAT[q.id] || (/^課題/.test(q.name) ? 'study' : 'self'); }
+  // ジャンルごとの達成率(守りは半分。今日まだの物と予備日 j8 は数えない)
+  function catBlock(ds, sub) {
+    var acc = {};
+    CATS.forEach(function (c) { acc[c[0]] = [0, 0]; });
+    state.habits.forEach(function (q) {
+      if (q.id === 'j8') return;
+      var a = acc[catOf(q)]; if (!a) return;
+      ds.forEach(function (d) {
+        if (d > today || diff(d, state.start) < 0 || !onDay(q, d)) return;
+        var v = state.log[d] && state.log[d].done[q.id];
+        if (d === today && !v) return;
+        a[1]++; a[0] += v === 2 ? 1 : v === 1 ? 0.5 : 0;
+      });
+    });
+    var h = '<div class="sec"><h2>By Category</h2><span class="muted">' + sub + '</span></div><div class="rank cat">';
+    CATS.forEach(function (c) {
+      var a = acc[c[0]], pc = a[1] ? Math.round(a[0] / a[1] * 100) : null;
+      h += '<div class="rk"><span class="nm">' + c[1] + '</span><span class="p num">' + (pc === null ? '-' : pc + '%') + '</span><div class="lin" role="progressbar" aria-label="' + c[1] + 'の達成率" aria-valuenow="' + (pc || 0) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (pc || 0) + '%"></i></div></div>';
+    });
+    return h + '</div>';
   }
 
   function ringSvg(p) {
@@ -928,11 +976,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       list.forEach(function (q) {
         var v = e.done[q.id] || 0, cls = v === 2 ? 'full' : v === 1 ? 'min' : '';
         if (!q.core) {
-          h += '<div class="q sm d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + (q.note ? '<span class="nt">' + esc(q.note) + '</span>' : '') + '</div><div class="m">' + dots(q) + '</div></div>' +
+          h += '<div class="q sm d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + '</div><div class="m">' + dots(q) + '</div></div>' +
             '<div class="acts"><span class="delta xs">+' + XP[q.diff] + '</span><button class="btn tick ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '" aria-label="' + esc(q.name) + ' 済み">' + IC.check + '</button></div></div>';
           return;
         }
-        h += '<div class="q d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + (q.note ? '<span class="nt">' + esc(q.note) + '</span>' : '') + '</div><div class="m"><span class="tag">' + DIFF[q.diff] + '</span><span>達成 <b class="delta">+' + XP[q.diff] + '</b></span><span>守り <b class="delta">+' + Math.round(XP[q.diff] / 2) + '</b></span>' + dots(q) + '</div></div>' +
+        h += '<div class="q d' + q.diff + ' ' + cls + '"><div class="stripe"></div><div><div class="t">' + esc(q.name) + '</div><div class="m"><span class="tag">' + DIFF[q.diff] + '</span><span>達成 <b class="delta">+' + XP[q.diff] + '</b></span><span>守り <b class="delta">+' + Math.round(XP[q.diff] / 2) + '</b></span>' + dots(q) + '</div></div>' +
           '<div class="acts"><button class="btn ' + (v === 1 ? 'chk' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="1" aria-pressed="' + (v === 1) + '">守り</button><button class="btn ' + (v === 2 ? 'go' : '') + '" data-a="mark" data-id="' + esc(q.id) + '" data-v="2" aria-pressed="' + (v === 2) + '">' + (v === 2 ? IC.check : '') + '達成</button></div></div>';
       });
     });
@@ -951,6 +999,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     }
     h += '</div></div>';
     if (n > 66) h += '<p class="muted note">66日を完走した。続ける場合は設定から新しいプログラムを始められる。</p>';
+    var ds66 = [];
+    for (var j = 0; j < Math.min(Math.max(n, 1), 66); j++) ds66.push(addDays(state.start, j));
+    h += catBlock(ds66, '66 days');
     var rs = rates();
     if (rs.length) {
       h += '<div class="sec"><h2>Habit Rates</h2><span class="muted">上位10・守りは半分</span></div><div class="rank">';
@@ -985,6 +1036,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       h += '<div class="row"><input type="text" data-a="hname" data-i="' + i + '" value="' + esc(q.name) + '" aria-label="習慣の名前">' +
         '<button class="btn" data-a="hdel" data-i="' + i + '" aria-label="削除">×</button>' +
         '<div class="row2"><select data-a="hgroup" data-i="' + i + '" aria-label="時間帯">' + GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (q.group === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select>' +
+        '<select data-a="hcat" data-i="' + i + '" aria-label="ジャンル">' + CATS.map(function (c) { return '<option value="' + c[0] + '"' + (catOf(q) === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select>' +
         '<select data-a="hcore" data-i="' + i + '" aria-label="種類"><option value="1"' + (q.core ? ' selected' : '') + '>メイン</option><option value="0"' + (q.core ? '' : ' selected') + '>小さな</option></select>' +
         '<select data-a="hdiff" data-i="' + i + '" aria-label="難易度">' + [1, 2, 3].map(function (k) { return '<option value="' + k + '"' + (q.diff === k ? ' selected' : '') + '>' + DIFF[k] + '</option>'; }).join('') + '</select>' +
         '<select data-a="hday" data-i="' + i + '" aria-label="やる曜日"><option value=""' + (q.days && q.days.length ? '' : ' selected') + '>毎日</option>' + (q.days && q.days.length > 1 ? '<option value="' + q.days.join(',') + '" selected>' + q.days.map(function (k) { return WD[k]; }).join('・') + '</option>' : '') + WD.map(function (w, k) { return '<option value="' + k + '"' + (q.days && q.days.length === 1 && q.days[0] === k ? ' selected' : '') + '>' + w + 'だけ</option>'; }).join('') + '</select></div></div>';
@@ -1026,8 +1078,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var h = '<div class="viz"><div class="mnav"><button class="btn" data-a="vm" data-v="-1" aria-label="前の月">‹</button><h2>' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][M] + ' ' + Y + '</h2><button class="btn" data-a="vm" data-v="1" aria-label="次の月"' + (vm >= 0 ? ' disabled' : '') + '>›</button></div>';
     h += '<div class="vtiles"><div class="vtile"><b class="num">' + pct + '%</b><span>Monthly Rate</span></div><div class="vtile"><b class="num">' + doneN + '</b><span>Check-ins</span></div><div class="vtile"><b class="num">' + pass + '<small style="font-size:14px;color:var(--on-sfv)">/' + lived + '</small></b><span>Pass Days</span></div></div>';
     h += '<div class="vprog"><div class="h"><span>Monthly Progress</span><span class="num"><b>' + doneN + '</b> / ' + goalAll + '</span></div><div class="lin" role="progressbar" aria-label="月の目標までの進み" aria-valuenow="' + (goalAll ? Math.round(doneN / goalAll * 100) : 0) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (goalAll ? Math.min(100, doneN / goalAll * 100) : 0) + '%"></i></div></div>';
+    h += catBlock(days, 'this month');
     // トラッカー(表)
-    h += '<div class="sec"><h2>Habit Tracker</h2><span class="muted">green = done · light = min</span></div><div class="trk" tabindex="0" aria-label="習慣ごとの毎日の記録(横に動かせる)"><table><thead><tr><th class="nm">Habit</th>';
+    h +='<div class="sec"><h2>Habit Tracker</h2><span class="muted">green = done · light = min</span></div><div class="trk" tabindex="0" aria-label="習慣ごとの毎日の記録(横に動かせる)"><table><thead><tr><th class="nm">Habit</th>';
     days.forEach(function (d) { var w = parse(d).getDay(); h += '<th class="' + (d === today ? 'td' : w === 0 || w === 6 ? 'we' : '') + '">' + parse(d).getDate() + '<br>' + WD[w] + '</th>'; });
     h += '<th class="pc">%</th></tr></thead><tbody>';
     rows.forEach(function (r) {
@@ -1060,22 +1113,32 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (md.length) svg += '<path d="' + md.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="var(--mid)" stroke-width="1.8" stroke-dasharray="4 3"/>' + md.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="var(--mid)"/>'; }).join('');
     svg += '</svg>';
     h += '<div class="sec"><h2>Rate &amp; Mood</h2><span class="muted">mood from Journal</span></div><div class="vchart"><div class="lg"><span><i style="background:var(--g)"></i>Rate %</span><span><i style="background:var(--mid)"></i>Mood 1–5</span></div>' + svg + '</div>';
-    // 課題の提出状況(週ごと)
-    var ks = state.habits.filter(isKadai), mons = [], m0 = monday(days[0]);
+    // 課題の提出状況(週ごと)。科目ごとに1行にまとめる(12/13 までの k と 12/14 からの j を同じ行に)。予備日 j8 は出さない
+    var mons = [], m0 = monday(days[0]);
     for (var mo = m0; mo <= days[N - 1]; mo = addDays(mo, 7)) mons.push(mo);
-    ks = ks.filter(function (q) { return mons.some(function (mo) { return onDay(q, kDate(q, mo)); }); });
-    if (ks.length) {
-      ks.sort(function (a, b) { return (a.days[0] + 6) % 7 - (b.days[0] + 6) % 7; });
+    var byId = {}; state.habits.forEach(function (q) { if (isKadai(q)) byId[q.id] = q; });
+    var used = { j8: 1 }, krows = [];
+    KROWS.forEach(function (r) { var qs = r[1].filter(function (id) { return byId[id]; }).map(function (id) { used[id] = 1; return byId[id]; }); if (qs.length) krows.push([r[0], qs]); });
+    state.habits.forEach(function (q) { if (byId[q.id] && !used[q.id]) krows.push([q.name.replace(/^課題[::]\s*/, ''), [q]]); });
+    krows = krows.filter(function (r) { return r[1].some(function (q) { return mons.some(function (mo) { return onDay(q, kDate(q, mo)); }); }); });
+    if (krows.length) {
       var kok = 0, kdue = 0;
       h += '<div class="sec"><h2>Task Status</h2><span class="muted">by week · ✓ done ✕ missed</span></div><div class="trk"><table class="kt"><thead><tr><th class="nm">Task</th>';
       mons.forEach(function (mo) { h += '<th class="' + (mo === monday(today) ? 'td' : '') + '">' + (parse(mo).getMonth() + 1) + '/' + parse(mo).getDate() + '<br>週</th>'; });
       h += '</tr></thead><tbody>';
-      ks.forEach(function (q) {
-        h += '<tr><td class="nm" title="' + esc(q.name) + '">' + WD[q.days[0]] + ' ' + esc(q.name.replace(/^課題[::]\s*/, '')) + '</td>';
+      krows.forEach(function (r) {
+        h += '<tr><td class="nm" title="' + esc(r[0]) + '">' + esc(r[0]) + '</td>';
         mons.forEach(function (mo) {
-          var st = kState(q, mo), d = kDate(q, mo);
-          if (st === 'ok') kok++; if (st === 'ok' || st === 'late') kdue++;
-          h += '<td' + (mo === monday(today) ? ' class="td"' : '') + '>' + (st === 'pre' ? '<span class="c x"></span>' : st === 'ok' ? '<button class="c f kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' 済み(押すと取り消す)"></button>' : st === 'late' ? '<button class="c ng kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' 未完了(押すと済みにする)">✕</button>' : '<button class="c fu kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + d + ' これから(押すと済みにする)"></button>') + '</td>';
+          var act = r[1].filter(function (q) { return onDay(q, kDate(q, mo)) && kState(q, mo) !== 'pre'; }), td = mo === monday(today) ? ' class="td"' : '', cell;
+          if (!act.length) cell = '<span class="c x"></span>';
+          else {
+            var sts = act.map(function (q) { return kState(q, mo); }), st = sts.every(function (x) { return x === 'ok'; }) ? 'ok' : sts.indexOf('late') >= 0 ? 'late' : 'soon';
+            if (st === 'ok') kok++; if (st === 'ok' || st === 'late') kdue++;
+            var cl = st === 'ok' ? 'c f' : st === 'late' ? 'c ng' : 'c fu', mk = st === 'late' ? '✕' : '';
+            if (act.length === 1) { var q = act[0], d = kDate(q, mo); cell = '<button class="' + cl + ' kc" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-label="' + esc(r[0]) + ' ' + d + (st === 'ok' ? ' 済み(押すと取り消す)' : ' 押すと済みにする') + '">' + mk + '</button>'; }
+            else cell = '<span class="' + cl + '">' + mk + '</span>';
+          }
+          h += '<td' + td + '>' + cell + '</td>';
         });
         h += '</tr>';
       });
@@ -1086,7 +1149,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   // 1週間の時間割(授業・課題・英語・バイト)。12/14 からの形。課題は済みにすると薄くなる
   var WEEK = {
     1: [[6.5, 7, '起床 6:30', 'tl'], [9, 11, '課題:物理数学演習', 'tk', 'j1'], [13, 15, '課題:AI実践基礎', 'tk', 'j1'], [15, 17, '課題:海洋工学(動画も)', 'tk', 'j1'], [23.5, 24, '就寝 0:00', 'tl']],
-    2: [[6.5, 7, '起床 6:30', 'tl'], [8.83, 10.33, '量子力学演習(1限)', 'tc'], [10.5, 12, '電磁気学Ⅰ(2限)', 'tc'], [13, 14.5, '応用英語1(3限)', 'tc'], [14.5, 17, '課題:電磁気学Ⅰ+応用英語', 'tk', 'j2'], [23.5, 24, '就寝 0:00', 'tl']],
+    2: [[6.5, 7, '起床 6:30', 'tl'], [8.83, 10.33, '量子力学演習(1限)', 'tc'], [10.5, 12, '電磁気学Ⅰ(2限)', 'tc'], [13, 14.5, '応用英語1(3限)', 'tc'], [14.5, 15.75, '課題:電磁気学Ⅰ', 'tk', 'j2'], [15.75, 17, '課題:応用英語', 'tk', 'j9'], [23.5, 24, '就寝 0:00', 'tl']],
     3: [[6.5, 7, '起床 6:30', 'tl'], [13, 17.75, '物理工学実験(3〜5限)', 'tc'], [23.5, 24, '就寝 0:00', 'tl']],
     4: [[6.5, 7, '起床 6:30', 'tl'], [9, 12, '課題:実験レポート', 'tk', 'j4'], [13, 16, '課題:量子力学Ⅱ', 'tk', 'j5'], [23.5, 24, '就寝 0:00', 'tl']],
     5: [[6.5, 7, '起床 6:30', 'tl'], [13, 14.5, '確率統計(3限)', 'tc'], [14.67, 16.17, '力学演習(4限)', 'tc'], [23.5, 24, '就寝 0:00', 'tl']],
@@ -1221,6 +1284,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (t.dataset.a === 'hdiff') { state.habits[+t.dataset.i].diff = +t.value; save(); render(); }
     else if (t.dataset.a === 'hgroup') { state.habits[+t.dataset.i].group = t.value; save(); render(); }
     else if (t.dataset.a === 'hday') { var hq = state.habits[+t.dataset.i]; if (t.value === '') delete hq.days; else hq.days = t.value.split(',').map(Number); save(); render(); }
+    else if (t.dataset.a === 'hcat') { state.habits[+t.dataset.i].cat = t.value; save(); render(); }
     else if (t.dataset.a === 'hcore') { state.habits[+t.dataset.i].core = t.value === '1'; save(); render(); }
     else if (t.id === 'st' && t.value) { if (t.value > today) { toast('開始日は今日以前にしてください'); } else { state.start = t.value; save(); } render(); }
     else if (t.id === 'jd' && t.value) { if (t.value > today) { toast('未来の日付は選べません'); } else { sel = t.value; } render(); }
