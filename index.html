@@ -523,7 +523,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     { id: 'j5', name: 'Task: Quantum II', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j7', name: 'Task: Mechanics + Statistics', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j8', name: 'Task: Leftovers only', diff: 3, group: 'day', core: false, days: [0], from: '2026-12-14', to: '2027-02-07' },
-    { id: 's5', name: 'Read 15min', diff: 2, group: 'day', core: true },
+    { id: 's5', name: 'Read books', diff: 2, group: 'day', core: true },
     { id: 'h4', name: 'Reels under 1h', diff: 2, group: 'day', core: true },
     { id: 'nj', name: 'No junk food', diff: 2, group: 'day', core: false },
     { id: 'wt', name: 'Drink 2L water', diff: 1, group: 'day', core: false },
@@ -694,6 +694,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       });
       s.ver = 15;
     }
+    if (s.ver < 16) {
+      // 12/9: Read 15min -> Read books
+      s.habits.forEach(function (h) { if (h.id === 's5' && h.name === 'Read 15min') h.name = 'Read books'; });
+      s.ver = 16;
+    }
     s.habits.forEach(splitNote);
     enPhase(s);
     s.habits.forEach(function (h) { if (!GNAME[h.group]) h.group = 'day'; if (typeof h.core !== 'boolean') h.core = true; });
@@ -729,7 +734,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   setInterval(rollDay, 60000);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function fresh() { return { ver: 15, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
+  function fresh() { return { ver: 16, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
   function entry(d) { if (!state.log[d]) state.log[d] = { done: {}, note: '', mood: 0 }; return state.log[d]; }
   // 合格はメインの習慣で判定する。小さなクエストは経験値と達成感のため
   function cores(d) { var on = habitsOn(d || today), c = on.filter(function (h) { return h.core; }); return c.length ? c : on; }
