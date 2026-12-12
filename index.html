@@ -893,12 +893,19 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       o.appendChild(sp); setTimeout(function (el) { return function () { el.remove(); }; }(sp), 2200);
     }
   }
+  // レベルアップの一言:称号(数レベルごと)と、鍛冶にちなんだ言葉
+  var RANKS = [[1, 'Apprentice', 'Every blade starts as rough iron.'], [3, 'Ironhand', 'The hammer feels lighter now. You got stronger.'], [5, 'Journeyman', 'Sparks fly whenever you show up.'], [8, 'Smith', 'Your habits are starting to hold an edge.'], [12, 'Blade Master', 'Tempered by repetition, not by luck.'], [16, 'Forgemaster', 'The fire answers to you now.']];
+  function rankOf(lv) { var r = RANKS[0]; RANKS.forEach(function (x) { if (lv >= x[0]) r = x; }); return r; }
+  var LVLINES = ['Struck hot, struck again. That is the whole secret.', 'You did not feel like it. You did it anyway.', 'Small reps, heavy steel.', 'Same fire, sharper blade.', 'The anvil does not ask if it is a good day.', 'Future you just nodded in approval.', 'Not motivation. Momentum.', 'Iron sharpens iron. Today you were both.'];
   function lvUp(from, to, clr, msg) {
     pendClear = !!clr;
     var o = document.getElementById('lvup');
     document.getElementById('lvOld').textContent = from;
     document.getElementById('lvNew').textContent = to;
-    document.getElementById('lvMsg').textContent = msg || ('Next level in ' + (thr(to + 1) - totalXp()) + ' XP');
+    var rk = rankOf(to), fresh = rankOf(from)[1] !== rk[1], sk = streak();
+    document.querySelector('#lvup .lvsub').textContent = (fresh ? 'New title · ' : '') + rk[1];
+    var line = fresh ? rk[2] : sk >= 3 && to % 2 ? sk + ' days unbroken. The chain gets harder to snap.' : LVLINES[to % LVLINES.length];
+    document.getElementById('lvMsg').textContent = line + (msg ? ' ' + msg : '');
     o.classList.remove('show'); void o.offsetWidth; o.classList.add('show');
     burst(); chime(); setTimeout(confetti, 900);
     setTimeout(function () { document.getElementById('lvOk').focus(); }, 60);
