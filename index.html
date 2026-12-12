@@ -59,6 +59,7 @@ svg.ic { width: 1em; height: 1em; flex: none; }
 .xpbig { display: flex; align-items: baseline; gap: 4px; }
 .xpbig .num { font-size: 36px; line-height: 44px; font-weight: 400; }
 .xpbig small { font-size: 14px; font-weight: 500; }
+.xpbig .rank { font-family: var(--serif); font-size: 26px; line-height: 34px; font-weight: 500; letter-spacing: .02em; }
 .hero-mid { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; align-items: center; margin-top: 12px; }
 .ring { position: relative; width: 104px; height: 104px; }
 .ring svg { width: 104px; height: 104px; transform: rotate(-90deg); }
@@ -896,6 +897,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   // レベルアップの一言:称号(数レベルごと)と、鍛冶にちなんだ言葉
   var RANKS = [[1, 'Apprentice', 'Every blade starts as rough iron.'], [3, 'Ironhand', 'The hammer feels lighter now. You got stronger.'], [5, 'Journeyman', 'Sparks fly whenever you show up.'], [8, 'Smith', 'Your habits are starting to hold an edge.'], [12, 'Blade Master', 'Tempered by repetition, not by luck.'], [16, 'Forgemaster', 'The fire answers to you now.']];
   function rankOf(lv) { var r = RANKS[0]; RANKS.forEach(function (x) { if (lv >= x[0]) r = x; }); return r; }
+  // ホームの称号行:今の称号と、次の称号まであと何レベルか
+  function rankLine(lv) { var r = rankOf(lv), nx = RANKS.filter(function (x) { return x[0] > lv; })[0];
+    return '<span><b>' + r[1] + '</b></span><span>' + (nx ? 'Next: ' + nx[1] + ' at Lv <b class="num">' + nx[0] + '</b>' : 'Top rank') + '</span>'; }
   var LVLINES = ['Struck hot, struck again. That is the whole secret.', 'You did not feel like it. You did it anyway.', 'Small reps, heavy steel.', 'Same fire, sharper blade.', 'The anvil does not ask if it is a good day.', 'Future you just nodded in approval.', 'Not motivation. Momentum.', 'Iron sharpens iron. Today you were both.'];
   function lvUp(from, to, clr, msg) {
     pendClear = !!clr;
@@ -929,7 +933,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       '<span class="lvchip" id="lvchip" aria-label="Level ' + lv + '">LV <b class="num">' + lv + '</b></span></div>' +
       '<div class="dtop"><div class="ring" role="img" aria-label="Today rate ' + Math.round(p * 100) + '%">' + ringSvg(p) + '<div class="mid"><b class="num">' + Math.round(p * 100) + '<small>%</small></b><span>Today</span></div></div>' +
       '<div class="kpis">' + kpi(tot, 'Goal') + kpi(all, 'Done', 'hi') + kpi(tot - all, 'Left') + (passed(today) ? kpi('PASS', 'Core ' + count(today) + '/' + cores().length, 'ok') : kpi(need() - count(today), 'To pass')) + '</div></div>' +
-      '<div class="lvrow"><div class="lbl"><span><b class="num">' + x + '</b> XP</span><span>Next Lv <b class="num">' + (hi - x) + '</b></span></div>' +
+      '<div class="lvrow"><div class="lbl">' + rankLine(lv) + '</div>' +
       '<div class="lin" role="progressbar" aria-label="To next level" aria-valuenow="' + lp + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + lp + '%"></i></div></div>' + pills() + '</section>';
   }
 
@@ -1031,9 +1035,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var pct = Math.round((x - lo) / (hi - lo) * 100);
     var label = n > 66 ? 'DONE' : 'Day';
     return '<section class="hero" aria-label="Status"><div class="hero-top"><span class="lvchip" id="lvchip" aria-label="Level ' + lv + '">LV <b class="num">' + lv + '</b></span>' +
-      '<span class="xpbig"><span class="num">' + x + '</span><small>XP</small></span></div>' +
+      '<span class="xpbig"><span class="rank">' + rankOf(lv)[1] + '</span></span></div>' +
       '<div class="hero-mid"><div class="ring">' + ringSvg(passedDays() / 66) + '<div class="mid"><b class="num">' + shown + '</b><span>' + label + ' / 66</span></div></div>' +
-      '<div class="stats"><div>Next Lv <b class="num">' + (hi - x) + '</b> XP</div>' +
+      '<div class="stats"><div>' + rankOf(lv)[2] + '</div>' +
       '<div class="lin" role="progressbar" aria-label="To next level" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div></div>' +
       '<div class="stat-row"><span class="pill fire">' + IC.flame + '<span class="num">' + streak() + '</span> Streak</span><span class="pill ok">' + IC.trophy + '<span class="num">' + passedDays() + '</span> Wins</span></div></section>';
   }
