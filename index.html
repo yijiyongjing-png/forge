@@ -462,6 +462,53 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .qleg i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .qleg i.tp-core { background: var(--accent); } .qleg i.tp-task { background: var(--hard); } .qleg i.tp-daily { background: var(--olv); }
 #dataBox { min-height: 120px; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+/* インフォグラフィック風の動き(fx)。.rv=画面に入るまで隠す、.rin=入った。--bd=まとまりの遅れ、--i=並びの順 */
+.bars i { transition: height .5s cubic-bezier(.2,0,0,1); }
+.trk tfoot td i { transition: height .5s cubic-bezier(.2,0,0,1); }
+.bump { display: inline-block; animation: bump .5s cubic-bezier(.3,.7,.4,1); }
+.chip { position: fixed; z-index: 8; width: 6px; height: 6px; border-radius: 50%; background: var(--hero-acc); pointer-events: none; animation: chipOut .65s cubic-bezier(.2,.7,.3,1) forwards; }
+.chip.s { width: 4px; height: 10px; border-radius: 2px; background: var(--hero-fg); }
+@media (prefers-reduced-motion: no-preference) {
+  .rv:not(.rin) { opacity: 0; }
+  .rv.rin { animation: rvIn .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--bd, 0ms); }
+  .chart.rin .mbars i, .bars.rin i { transform-origin: 50% 100%; animation: growY .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 120ms + var(--i, 0) * 55ms); }
+  .chart.rin .mbars .num, .bars.rin .num { animation: rise .4s ease-out both; animation-delay: calc(var(--bd, 0ms) + 380ms + var(--i, 0) * 55ms); }
+  .rin .lin i { transform-origin: 0 50%; animation: growX 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 250ms + var(--i, 0) * 60ms); }
+  .dash.rin .lin i, .vprog.rin .lin i { position: relative; overflow: hidden; }
+  .dash.rin .lin i::after, .vprog.rin .lin i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,240,200,.75), transparent); transform: translateX(-100%); animation: sheen 1.1s ease-in-out both; animation-delay: calc(var(--bd, 0ms) + 1.2s); }
+  .rin .ring .bar { animation: ringIn 1.2s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 150ms); }
+  .rin .ring .mid { animation: zoomIn .6s cubic-bezier(.3,.7,.4,1.2) both; animation-delay: calc(var(--bd, 0ms) + 200ms); }
+  .dash.rin .kpi, .rin .pill, .vtiles.rin .vtile, .cards.rin .mcard, .klist.rin .krow { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 200ms + var(--i, 0) * 70ms); }
+  .rin .pill { animation-delay: calc(var(--bd, 0ms) + 500ms + var(--i, 0) * 90ms); }
+  .rank.rin .rk { animation: slideIn .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 80ms + var(--i, 0) * 60ms); }
+  .gridbox.rin .cell { animation: cellIn .4s cubic-bezier(.3,.7,.4,1.3) both; animation-delay: calc(var(--bd, 0ms) + var(--i, 0) * 14ms); }
+  .gridbox.rin .cell.now { animation: cellIn .4s cubic-bezier(.3,.7,.4,1.3) both, nowPulse 2.4s ease-in-out 1.4s infinite; animation-delay: calc(var(--bd, 0ms) + var(--i, 0) * 14ms), 1.4s; }
+  .trk.rin tfoot td i { transform-origin: 50% 100%; animation: growY .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 150ms + var(--i, 0) * 18ms); }
+  .trk.rin tbody .c.f, .trk.rin tbody .c.h, .trk.rin tbody .c.ng { animation: cellIn .35s cubic-bezier(.3,.7,.4,1.3) both; animation-delay: calc(var(--bd, 0ms) + 100ms + var(--i, 0) * 18ms); }
+  .vchart.rin svg { animation: wipe 1.4s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--bd, 0ms) + 150ms); }
+  .q .btn.boing, .kbtn.boing { animation: boing .6s cubic-bezier(.3,.7,.4,1); }
+  .q .btn.unb, .kbtn.unb { animation: unb .3s ease; }
+  .q.hit { animation: hit .8s ease-out; }
+  .q.hit .stripe { animation: stripeHit .8s ease-out; }
+}
+@keyframes rvIn { from { opacity: 0; transform: translateY(18px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes growY { from { transform: scaleY(0); } }
+@keyframes growX { from { transform: scaleX(0); } }
+@keyframes ringIn { from { stroke-dashoffset: var(--c); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.6); } }
+@keyframes cellIn { from { opacity: 0; transform: scale(.3); } }
+@keyframes nowPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hero-acc) 0%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hero-acc) 35%, transparent); } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sheen { to { transform: translateX(100%); } }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.3); color: var(--hero-acc); } 100% { transform: scale(1); } }
+@keyframes boing { 0% { transform: scale(1); } 28% { transform: scale(1.3); } 52% { transform: scale(.88); } 74% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes unb { 40% { transform: scale(.86); } }
+@keyframes hit { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hero-acc) 60%, transparent); background-color: color-mix(in srgb, var(--hero-acc) 16%, var(--card, transparent)); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes stripeHit { 0% { box-shadow: 0 0 12px 2px var(--hero-acc); } 100% { box-shadow: none; } }
+@keyframes chipOut { from { transform: translate(-50%, -50%) rotate(0) scale(1); opacity: 1; } to { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--r, 0deg)) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chip { display: none !important; } .rv { opacity: 1 !important; } }
 </style>
 </head>
 <body>
@@ -802,6 +849,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var clearNow = !wasPass && passed(today) && !e.cleared;
     if (clearNow) e.cleared = true;
     save(); render();
+    fxHit(fxBtn('[data-a="mark"][data-id="' + cssId(id) + '"][data-v="' + val + '"]'), !!e.done[id]);
     if (gained) floatXp(id, val, gained);
     var after = level(totalXp()), q = state.habits.filter(function (h) { return h.id === id; })[0];
     if (after > before) lvUp(before, after, clearNow);
@@ -968,7 +1016,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
   function ringSvg(p) {
     var r = 46, c = 2 * Math.PI * r;
-    return '<svg viewBox="0 0 108 108" aria-hidden="true"><circle class="trk" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10"/><circle class="bar" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - p)) + '"/></svg>';
+    return '<svg viewBox="0 0 108 108" aria-hidden="true"><circle class="trk" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10"/><circle class="bar" style="--c:' + c.toFixed(2) + '" cx="54" cy="54" r="' + r + '" fill="none" stroke-width="10" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - p)) + '"/></svg>';
   }
 
   function hero() {
@@ -1202,9 +1250,126 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   var VIEWS = { today: viewToday, week: viewWeek, viz: viewViz, program: viewProgram, journal: viewJournal, settings: viewSettings };
   var NAMES = { today: 'Today', week: 'Week', viz: 'Stats', program: 'Journey', journal: 'Journal', settings: 'Settings' };
 
-  function render() {
+  // ---- インフォグラフィック風の動き(fx) ----
+  // タブを開いたとき:まとまりごとに画面に入った順で出し、数字はカウントアップ、棒・円・線は伸びる。
+  // 同じタブで描き直したとき(チェックなど):前の値から新しい値へ動かす。動きを減らす設定なら何もしない。
+  var fxTab = null, fxIO = null;
+  function fxOff() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  var NUMRE = /^(\s*)(\d+)(%| \/ \d+)?(\s*)$/;
+  function numNodes(root) {
+    var out = [];
+    root.querySelectorAll('.num, .kpi b, .vtile b, .rk .p, .num b').forEach(function (el) {
+      var t = el.firstChild;
+      if (t && t.nodeType === 3 && NUMRE.test(t.nodeValue) && out.indexOf(t) < 0) out.push(t);
+    });
+    return out;
+  }
+  function countUp(t, from, delay, dur) {
+    var m = NUMRE.exec(t.nodeValue); if (!m) return;
+    var to = +m[2], full = t.nodeValue; if (from === to) return;
+    t.nodeValue = m[1] + from + (m[3] || '') + m[4];
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts + delay;
+      var k = Math.min(1, Math.max(0, (ts - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      if (!t.parentNode) return;
+      t.nodeValue = k >= 1 ? full : m[1] + Math.round(from + (to - from) * e) + (m[3] || '') + m[4];
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function fxSnap() {
+    var app = document.getElementById('app');
+    return {
+      n: numNodes(app).map(function (t) { return t.nodeValue; }),
+      h: [].map.call(app.querySelectorAll('.mbars i, .bars i, .trk tfoot td i'), function (e) { return e.style.height; }),
+      w: [].map.call(app.querySelectorAll('.lin i'), function (e) { return e.style.width; }),
+      r: [].map.call(app.querySelectorAll('.ring .bar'), function (e) { return e.getAttribute('stroke-dashoffset'); })
+    };
+  }
+  function fxMorph(s) {
+    var app = document.getElementById('app');
+    function slide(list, olds, set) {
+      if (list.length !== olds.length) return;
+      list.forEach(function (el, i) {
+        var nv = set(el); if (olds[i] === nv) return;
+        el.style.transition = 'none'; set(el, olds[i]); void el.offsetWidth; el.style.transition = ''; set(el, nv);
+      });
+    }
+    slide([].slice.call(app.querySelectorAll('.mbars i, .bars i, .trk tfoot td i')), s.h, function (e, v) { if (v === undefined) return e.style.height; e.style.height = v; });
+    slide([].slice.call(app.querySelectorAll('.lin i')), s.w, function (e, v) { if (v === undefined) return e.style.width; e.style.width = v; });
+    var rs = [].slice.call(app.querySelectorAll('.ring .bar'));
+    if (rs.length === s.r.length) rs.forEach(function (el, i) {
+      if (el.getAttribute('stroke-dashoffset') === s.r[i]) return;
+      el.style.transition = 'none'; el.style.strokeDashoffset = s.r[i]; void el.getBoundingClientRect(); el.style.transition = ''; el.style.strokeDashoffset = '';
+    });
+    var ns = numNodes(app);
+    if (ns.length === s.n.length) ns.forEach(function (t, i) {
+      if (t.nodeValue === s.n[i]) return;
+      var o = NUMRE.exec(s.n[i]); if (!o) return;
+      countUp(t, +o[2], 0, 500);
+      var p = t.parentNode; p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
+      setTimeout(function () { p.classList.remove('bump'); }, 600);
+    });
+  }
+  // 並びの順(--i)を付ける
+  function fxIndex(root) {
+    root.querySelectorAll('.mbars > div, .bars > div, .kpi, .pill, .rk, .cell, .vtile, .mcard, .krow, .trk td').forEach(function (el) {
+      el.style.setProperty('--i', [].indexOf.call(el.parentNode.children, el));
+    });
+  }
+  function fxShow(el, bd) {
+    el.style.setProperty('--bd', bd + 'ms');
+    el.classList.add('rin');
+    numNodes(el).forEach(function (t) {
+      if (t.fxDone) return;
+      var inner = t.parentNode.closest('.rv'); if (inner !== el && inner && !inner.classList.contains('rin')) return;
+      t.fxDone = true; countUp(t, 0, bd + 150, 900);
+    });
+    el.addEventListener('animationend', function f(ev) { if (ev.target === el) { el.classList.remove('rv'); el.removeEventListener('animationend', f); } });
+  }
+  function fxEnter() {
+    var app = document.getElementById('app'), kids = [].slice.call(app.children);
+    if (kids.length === 1 && kids[0].children.length) kids = [].slice.call(kids[0].children);
+    kids = kids.filter(function (k) { return !k.classList.contains('mnav'); });
+    [].push.apply(kids, [].slice.call(app.querySelectorAll('.chart')));
+    fxIndex(app);
+    kids.forEach(function (k) { k.classList.add('rv'); });
+    if (fxIO) fxIO.disconnect();
+    if (!('IntersectionObserver' in window)) { kids.forEach(function (k, i) { fxShow(k, Math.min(i, 8) * 70); }); return; }
+    var fired = false;
+    fxIO = new IntersectionObserver(function (es) {
+      fired = true;
+      var n = 0;
+      es.forEach(function (e) { if (!e.isIntersecting) return; fxIO.unobserve(e.target); fxShow(e.target, Math.min(n++, 8) * 70); });
+    }, { threshold: 0.12 });
+    kids.forEach(function (k) { fxIO.observe(k); });
+    setTimeout(function () { if (!fired) kids.forEach(function (k) { if (!k.classList.contains('rin')) fxShow(k, 0); }); }, 1500);
+  }
+  // チェックした時:ボタンが弾み、行が金色に光り、小さな粒が飛ぶ
+  function fxHit(b, on) {
+    if (!b || fxOff()) return;
+    b.classList.add(on ? 'boing' : 'unb');
+    var row = b.closest('.q'); if (row && on) row.classList.add('hit');
+    if (!on) return;
+    var r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < 12; i++) {
+      var a = i / 12 * Math.PI * 2 + Math.random() * .4, d = 26 + Math.random() * 22, s = document.createElement('span');
+      s.className = 'chip' + (i % 3 ? '' : ' s'); s.setAttribute('aria-hidden', 'true');
+      s.style.left = cx + 'px'; s.style.top = cy + 'px';
+      s.style.setProperty('--tx', (Math.cos(a) * d).toFixed(1) + 'px'); s.style.setProperty('--ty', (Math.sin(a) * d).toFixed(1) + 'px'); s.style.setProperty('--r', (Math.random() * 360 | 0) + 'deg');
+      document.body.appendChild(s); setTimeout(function (el) { return function () { el.remove(); }; }(s), 700);
+    }
+  }
+  function fxBtn(sel) { return document.querySelector(sel); }
+  function cssId(id) { return window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/[^\w-]/g, ''); }
+
+  function render(mode) {
     var active = document.activeElement, keep = active && active.id;
+    var off = fxOff(), enter = !off && (mode === 'enter' || fxTab !== tab), snap = !off && !enter ? fxSnap() : null;
     document.getElementById('app').innerHTML = VIEWS[tab]();
+    fxTab = tab;
+    if (enter) fxEnter(); else if (snap) fxMorph(snap);
     var tabsTop = document.getElementById('tabsTop');
     document.getElementById('tabs').innerHTML = Object.keys(NAMES).map(function (k) { return '<button data-a="tab" data-v="' + k + '" class="' + (k === tab ? 'on' : '') + '"' + (k === tab ? ' aria-current="page"' : '') + '><span class="ind">' + IC[TABIC[k]] + '</span><span>' + NAMES[k] + '</span></button>'; }).join('');
     if (tabsTop) tabsTop.innerHTML = document.getElementById('tabs').innerHTML;
@@ -1269,8 +1434,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var b = ev.target.closest('[data-a]'); if (!b) return;
     var a = b.dataset.a;
     if (a === 'tab') { tab = b.dataset.v; render(); toTop(); showTabs(); }
-    else if (a === 'vm') { vm = Math.min(0, vm + +b.dataset.v); render(); }
-    else if (a === 'kdone') { var ke = entry(b.dataset.d), was = ke.done[b.dataset.id]; if (was) delete ke.done[b.dataset.id]; else ke.done[b.dataset.id] = 2; save(); render(); toast(was ? 'Undone' : 'Task done'); }
+    else if (a === 'vm') { vm = Math.min(0, vm + +b.dataset.v); render('enter'); }
+    else if (a === 'kdone') { var ke = entry(b.dataset.d), was = ke.done[b.dataset.id]; if (was) delete ke.done[b.dataset.id]; else ke.done[b.dataset.id] = 2; save(); render(); fxHit(fxBtn('[data-a="kdone"][data-id="' + cssId(b.dataset.id) + '"][data-d="' + b.dataset.d + '"]'), !was); toast(was ? 'Undone' : 'Task done'); }
     else if (a === 'mark') mark(b.dataset.id, +b.dataset.v);
     else if (a === 'sfx') { try { localStorage.setItem(SFX, sfxOn() ? '0' : '1'); } catch (e) {} render(); }
     else if (a === 'lvtest') { var L = level(totalXp()); lvUp(L, L + 1, false, '(Preview only. Your real level is unchanged)'); }
