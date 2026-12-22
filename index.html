@@ -343,6 +343,12 @@ td.td { background: color-mix(in srgb, var(--g-c) 35%, transparent); }
 .krow.late .kn small { color: var(--err); font-weight: 700; }
 .krow.now .kd { background: var(--pri-c); color: var(--on-pri-c); }
 .kbtn { display: grid; place-content: center; width: 44px; height: 44px; border-radius: var(--r-md); border: 2px solid var(--ol); background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.kaadd { display: flex; gap: 8px; margin-bottom: 10px; }
+.kaadd input { min-width: 0; min-height: 48px; background: var(--sc-low); border: 1px solid var(--olv); border-radius: var(--r-md); color: var(--on-sf); padding: 0 12px; font: inherit; font-size: 16px; }
+.kaadd #kaName { flex: 1; }
+.kaadd #kaDate { width: 138px; }
+.kaadd button { min-height: 48px; padding: 0 16px; border-radius: var(--r-md); border: 0; background: var(--accent); color: #1a1408; font: inherit; font-weight: 700; cursor: pointer; }
+.kdel { background: none; border: 0; color: var(--on-sfv); font: inherit; font-size: 12px; text-decoration: underline; padding: 6px 0 6px 4px; cursor: pointer; }
 .kbtn[aria-pressed="true"] { background: var(--easy); border-color: var(--easy); }
 .c.kc { padding: 0; cursor: pointer; font: inherit; color: #fff; }
 .c.kc.fu { background: transparent; }
@@ -564,12 +570,16 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     { id: 'k6', name: 'Task: Ocean Eng.', diff: 3, group: 'day', core: false, days: [5], to: '2026-12-13' },
     { id: 'k7', name: 'Task: Math Physics', diff: 3, group: 'day', core: false, days: [6], to: '2026-12-13' },
     { id: 'k8', name: 'Task: Statistics + leftovers', diff: 3, group: 'day', core: false, days: [0], to: '2026-12-13' },
-    { id: 'j1', name: 'Task: Math Physics → AI → Ocean Eng.', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j1', name: 'Task: Math Physics', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j10', name: 'Task: AI Basics', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j11', name: 'Task: Ocean Eng.', diff: 3, group: 'day', core: false, days: [1], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j2', name: 'Task: EM I', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j9', name: 'Task: Applied English', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j12', name: 'Task: Quantum Mechanics Exercises', diff: 3, group: 'day', core: false, days: [2], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j4', name: 'Task: Lab report', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j5', name: 'Task: Quantum II', diff: 3, group: 'day', core: false, days: [4], from: '2026-12-14', to: '2027-02-07' },
-    { id: 'j7', name: 'Task: Mechanics + Statistics', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j7', name: 'Task: Mechanics', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
+    { id: 'j13', name: 'Task: Statistics', diff: 3, group: 'day', core: false, days: [6], from: '2026-12-14', to: '2027-02-07' },
     { id: 'j8', name: 'Task: Leftovers only', diff: 3, group: 'day', core: false, days: [0], from: '2026-12-14', to: '2027-02-07' },
     { id: 's5', name: 'Read books', diff: 2, group: 'day', core: true },
     { id: 'h4', name: 'Reels under 1h', diff: 2, group: 'day', core: true },
@@ -747,6 +757,18 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       s.habits.forEach(function (h) { if (h.id === 's5' && h.name === 'Read 15min') h.name = 'Read books'; });
       s.ver = 16;
     }
+    if (s.ver < 17) {
+      // 12/22: 課題を1科目1行に分ける(AI・海洋工学・統計)。量子力学演習(火)を足す。これまでの記録は分けた先にも写す
+      var D17 = {}; DEFAULT_HABITS.forEach(function (x) { D17[x.id] = x; });
+      s.habits.forEach(function (h) { if (h.id === 'j1' || h.id === 'j7') h.name = D17[h.id].name; });
+      [['j10', 'j1'], ['j11', 'j10'], ['j12', 'j9'], ['j13', 'j7']].forEach(function (p) {
+        if (s.habits.some(function (h) { return h.id === p[0]; })) return;
+        var at17 = s.habits.map(function (h) { return h.id; }).indexOf(p[1]);
+        s.habits.splice(at17 < 0 ? s.habits.length : at17 + 1, 0, Object.assign({}, D17[p[0]]));
+      });
+      Object.keys(s.log || {}).forEach(function (d) { var e = s.log[d]; if (!e || !e.done) return; if (e.done.j1) { e.done.j10 = e.done.j1; e.done.j11 = e.done.j1; } if (e.done.j7) e.done.j13 = e.done.j7; });
+      s.ver = 17;
+    }
     s.habits.forEach(splitNote);
     enPhase(s);
     s.habits.forEach(function (h) { if (!GNAME[h.group]) h.group = 'day'; if (typeof h.core !== 'boolean') h.core = true; });
@@ -782,7 +804,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   setInterval(rollDay, 60000);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function fresh() { return { ver: 16, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
+  function fresh() { return { ver: 17, start: today, habits: DEFAULT_HABITS.map(function (h) { return Object.assign({}, h); }), log: {} }; }
   function entry(d) { if (!state.log[d]) state.log[d] = { done: {}, note: '', mood: 0 }; return state.log[d]; }
   // 合格はメインの習慣で判定する。小さなクエストは経験値と達成感のため
   function cores(d) { var on = habitsOn(d || today), c = on.filter(function (h) { return h.core; }); return c.length ? c : on; }
@@ -941,7 +963,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   function isKadai(q) { return /^(課題|Task)/.test(q.name) && q.days && q.days.length === 1; }
   function tpOf(q) { return q.core ? 'tp-core' : (isKadai(q) || /^(課題|Task)/.test(q.name)) ? 'tp-task' : 'tp-daily'; }
   // 課題表の行(科目ごと)。先頭の id が 12/14 からの形
-  var KROWS = [['Math Phys · AI · Ocean', ['j1', 'k7', 'k5', 'k6']], ['EM I', ['j2', 'k1']], ['Applied English', ['j9', 'k9']], ['Lab report', ['j4', 'k2']], ['Quantum II', ['j5', 'k3']], ['Mechanics · Stats', ['j7', 'k4', 'k8']]];
+  var KROWS = [['Math Physics', ['j1', 'k7']], ['AI Basics', ['j10', 'k5']], ['Ocean Eng.', ['j11', 'k6']], ['EM I', ['j2', 'k1']], ['Applied English', ['j9', 'k9']], ['Quantum Mechanics Exercises', ['j12']], ['Lab report', ['j4', 'k2']], ['Quantum II', ['j5', 'k3']], ['Mechanics', ['j7', 'k4']], ['Statistics', ['j13', 'k8']]];
   function monday(d) { return addDays(d, -((parse(d).getDay() + 6) % 7)); }
   function kDate(q, mon) { return addDays(mon, (q.days[0] + 6) % 7); }
   function kState(q, mon) {
@@ -950,17 +972,29 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     return v ? 'ok' : d < today ? 'late' : d === today ? 'now' : 'soon';
   }
   var KS = { ok: 'Done', late: 'Missed', now: 'Today', soon: 'Upcoming', pre: '-' };
+  // 課題をその場で足す:名前を打って Enter(期限は今日。変えるなら日付だけ選ぶ)
+  function kaForm() {
+    return '<div class="kaadd"><input id="kaName" type="text" placeholder="New task name, then Enter" enterkeyhint="done" autocomplete="off" aria-label="New task name">' +
+      '<input id="kaDate" type="date" value="' + today + '" aria-label="Due date"><button data-a="kadd" aria-label="Add task">Add</button></div>';
+  }
+  function addKadai() {
+    var nm = document.getElementById('kaName'), dt = document.getElementById('kaDate'), name = nm.value.trim(), d = dt.value || today;
+    if (!name) { nm.focus(); return; }
+    state.habits.push({ id: 'u' + Date.now(), name: 'Task: ' + name, diff: 3, group: 'day', core: false, days: [parse(d).getDay()], from: d, to: d });
+    save(); render(); toast('Added: ' + name + ' (due ' + md(d).replace(/\(.\)/, '') + ')');
+    var again = document.getElementById('kaName'); if (again) again.focus();
+  }
   function weekKadai() {
-    var mon = monday(today), ks = state.habits.filter(function (q) { return isKadai(q) && onDay(q, kDate(q, mon)); }); if (!ks.length) return '';
-    ks.sort(function (a, b) { return (a.days[0] + 6) % 7 - (b.days[0] + 6) % 7; });
+    var mon = monday(today), ks = state.habits.filter(function (q) { return isKadai(q) && onDay(q, kDate(q, mon)); });
+    ks.sort(function (a, b) { var oa = kState(a, mon) === 'ok' ? 1 : 0, ob = kState(b, mon) === 'ok' ? 1 : 0; return oa - ob || (a.days[0] + 6) % 7 - (b.days[0] + 6) % 7; });
     var ok = ks.filter(function (q) { return kState(q, mon) === 'ok'; }).length;
-    var h = '<div class="sec"><h2>This Week&#39;s Tasks</h2><span class="muted">Done <b class="num" style="color:var(--on-sf);font-size:16px">' + ok + ' / ' + ks.length + '</b> · week of ' + md(mon) + '</span></div><div class="klist">';
+    var h = '<div class="sec"><h2>This Week&#39;s Tasks</h2><span class="muted">Done <b class="num" style="color:var(--on-sf);font-size:16px">' + ok + ' / ' + ks.length + '</b> · week of ' + md(mon) + '</span></div>' + kaForm() + (ks.length ? '<div class="klist">' : '');
     ks.forEach(function (q) {
       var d = kDate(q, mon), st = kState(q, mon);
-      h += '<div class="krow ' + st + '"><span class="kd">' + WD[q.days[0]] + '</span><span class="kn">' + esc(q.name.replace(/^(課題[::]|Task:)\s*/, '')) + '<small>' + KS[st] + '</small></span>' +
+      h += '<div class="krow ' + st + '"><span class="kd">' + WD[q.days[0]] + '</span><span class="kn">' + esc(q.name.replace(/^(課題[::]|Task:)\s*/, '')) + '<small>' + KS[st] + (/^u/.test(q.id) ? ' · <button class="kdel" data-a="udel" data-id="' + esc(q.id) + '">Delete</button>' : '') + '</small></span>' +
         (st === 'pre' ? '' : '<button class="kbtn" data-a="kdone" data-id="' + esc(q.id) + '" data-d="' + d + '" aria-pressed="' + (st === 'ok') + '" aria-label="' + esc(q.name) + (st === 'ok' ? ' undo done' : ' mark done') + '">' + (st === 'ok' ? IC.check : '') + '</button>') + '</div>';
     });
-    return h + '</div><p class="muted note">Tick finished tasks here, even after their day.</p>';
+    return h + (ks.length ? '</div>' : '') + '<p class="muted note">Tick finished tasks here, even after their day.</p>';
   }
   function barCol(v, lab, on, txt) { return '<div class="' + (on ? 'on' : '') + '"><span class="num">' + txt + '</span><i style="height:' + Math.max(3, Math.round(v * 64)) + 'px"></i><span>' + lab + '</span></div>'; }
   // 日ごと(直近7日の達成率)と週ごと(66日を10週に分けた合格日数)の棒グラフ。横に動かして切り替える
@@ -1226,12 +1260,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   }
   // 1週間の時間割(授業・課題・英語・バイト)。12/14 からの形。課題は済みにすると薄くなる
   var WEEK = {
-    1: [[6.5, 7, 'Wake 6:30', 'tl'], [9, 11, 'Task: Math Physics', 'tk', 'j1'], [13, 15, 'Task: AI Basics', 'tk', 'j1'], [15, 17, 'Task: Ocean Eng.', 'tk', 'j1'], [23.5, 24, 'Bed 0:00', 'tl']],
-    2: [[6.5, 7, 'Wake 6:30', 'tl'], [8.83, 10.33, 'Quantum Exercises (P1)', 'tc'], [10.5, 12, 'EM I (P2)', 'tc'], [13, 14.5, 'Applied English 1 (P3)', 'tc'], [14.5, 15.75, 'Task: EM I', 'tk', 'j2'], [15.75, 17, 'Task: Applied English', 'tk', 'j9'], [23.5, 24, 'Bed 0:00', 'tl']],
+    1: [[6.5, 7, 'Wake 6:30', 'tl'], [9, 11, 'Task: Math Physics', 'tk', 'j1'], [13, 15, 'Task: AI Basics', 'tk', 'j10'], [15, 17, 'Task: Ocean Eng.', 'tk', 'j11'], [23.5, 24, 'Bed 0:00', 'tl']],
+    2: [[6.5, 7, 'Wake 6:30', 'tl'], [8.83, 10.33, 'Quantum Exercises (P1)', 'tc'], [10.5, 12, 'EM I (P2)', 'tc'], [13, 14.5, 'Applied English 1 (P3)', 'tc'], [14.5, 15.75, 'Task: EM I', 'tk', 'j2'], [15.75, 17, 'Task: Applied English', 'tk', 'j9'], [17, 18.5, 'Task: Quantum Mech. Exercises', 'tk', 'j12'], [23.5, 24, 'Bed 0:00', 'tl']],
     3: [[6.5, 7, 'Wake 6:30', 'tl'], [13, 17.75, 'Physics Lab (P3–5)', 'tc'], [23.5, 24, 'Bed 0:00', 'tl']],
     4: [[6.5, 7, 'Wake 6:30', 'tl'], [9, 12, 'Task: Lab report', 'tk', 'j4'], [13, 16, 'Task: Quantum II', 'tk', 'j5'], [23.5, 24, 'Bed 0:00', 'tl']],
     5: [[6.5, 7, 'Wake 6:30', 'tl'], [13, 14.5, 'Statistics (P3)', 'tc'], [14.67, 16.17, 'Mechanics Exercises (P4)', 'tc'], [23.5, 24, 'Bed 0:00', 'tl']],
-    6: [[6.5, 7, 'Wake 6:30', 'tl'], [9, 13, 'Task: Mechanics + Stats', 'tk', 'j7'], [23.5, 24, 'Bed 0:00', 'tl']],
+    6: [[6.5, 7, 'Wake 6:30', 'tl'], [9, 11, 'Task: Mechanics', 'tk', 'j7'], [11, 13, 'Task: Statistics', 'tk', 'j13'], [23.5, 24, 'Bed 0:00', 'tl']],
     0: [[6.5, 7, 'Wake 6:30', 'tl'], [10, 12, 'Task: Leftovers', 'tk', 'j8'], [23.5, 24, 'Bed 0:00', 'tl']]
   };
   function hm(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
@@ -1447,6 +1481,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (a === 'tab') { tab = b.dataset.v; render(); toTop(); showTabs(); }
     else if (a === 'vm') { vm = Math.min(0, vm + +b.dataset.v); render('enter'); }
     else if (a === 'kdone') { var ke = entry(b.dataset.d), was = ke.done[b.dataset.id]; if (was) delete ke.done[b.dataset.id]; else ke.done[b.dataset.id] = 2; save(); render(); fxHit(fxBtn('[data-a="kdone"][data-id="' + cssId(b.dataset.id) + '"][data-d="' + b.dataset.d + '"]'), !was); toast(was ? 'Undone' : 'Task done'); }
+    else if (a === 'kadd') addKadai();
+    else if (a === 'udel') { var ui = state.habits.map(function (x) { return x.id; }).indexOf(b.dataset.id); if (ui >= 0) { state.habits.splice(ui, 1); save(); render(); toast('Deleted'); } }
     else if (a === 'mark') mark(b.dataset.id, +b.dataset.v);
     else if (a === 'sfx') { try { localStorage.setItem(SFX, sfxOn() ? '0' : '1'); } catch (e) {} render(); }
     else if (a === 'lvtest') { var L = level(totalXp()); lvUp(L, L + 1, false, '(Preview only. Your real level is unchanged)'); }
@@ -1486,7 +1522,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   });
   document.getElementById('lvOk').addEventListener('click', lvClose);
   document.getElementById('lvup').addEventListener('click', function (ev) { if (ev.target === this) lvClose(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lvClose(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lvClose(); if (ev.key === 'Enter' && ev.target && ev.target.id === 'kaName') { ev.preventDefault(); addKadai(); } });
   document.getElementById('clearOk').addEventListener('click', function () { document.getElementById('clear').classList.remove('show'); });
 
   var hadLocal = !!loadLocal();
